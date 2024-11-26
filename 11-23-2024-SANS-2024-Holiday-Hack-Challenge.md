@@ -16,3 +16,9 @@ should set the 'score' variable to 1000000.
 unfortunately for me, this did not work. i double-checked my therory against [this writeup](https://samanthactf.medium.com/sans-holiday-hack-2024-prologue-dfa78d984b5c) and it looks like the author did the same thing i did, but it did not work and i'm not sure why. 
 
 put a message out on the discord server to see if i'm missing something like 'use chrome instead of firefox'. i doubt it's that simple but you never know...
+
+
+edit:
+11/25/2024
+
+i think i have it figured out. there is one crucial step i was missing with the Dev Tools pop-up. i was trying to set the variable at the 'main' tree instead of at the 'elfconnect' tree. changing trees and redoing the steps above granted a successful hack!
