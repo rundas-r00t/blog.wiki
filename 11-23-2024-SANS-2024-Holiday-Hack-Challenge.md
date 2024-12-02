@@ -21,4 +21,4 @@ put a message out on the discord server to see if i'm missing something like 'us
 edit:
 11/25/2024
 
-i think i have it figured out. there is one crucial step i was missing with the Dev Tools pop-up. i was trying to set the variable at the 'main' tree instead of at the 'elfconnect' tree. changing trees and redoing the steps above granted a successful hack!
+i think i have it figured out. there is one crucial step i was missing with the Dev Tools window. i was trying to set the variable at the 'main' tree instead of at the 'elfconnect' tree. changing trees and redoing the steps above granted a successful hack!
