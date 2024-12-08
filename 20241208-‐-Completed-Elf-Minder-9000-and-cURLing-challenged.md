@@ -7,7 +7,7 @@ with that challenge out of the way, i successfully attempted the 'cURLing Is Fun
 
 the gold-level mystery for this challenge is completing it in 3 commands. i experimented with a variety of attempts by stringing multiple commands together, such as:
 
-curl https://curlingfun:9090 -k -d "skip=alabaster"; curl https://curlingfun:9090 -k -b "end=3"; curl https://curlingfun:9090 -k -I; curl https://curlingfun:9090 -k --header "stone:granite"; curl https://curlingfun:9090/../../etc/hacks -k --path-as-is
+`curl https://curlingfun:9090 -k -d "skip=alabaster"; curl https://curlingfun:9090 -k -b "end=3"; curl https://curlingfun:9090 -k -I; curl https://curlingfun:9090 -k --header "stone:granite"; curl https://curlingfun:9090/../../etc/hacks -k --path-as-is`
 
 but the challenge could not be short-cutted via this method, because the typical way locks you into following the prompts. and we don't want to follow the prompts. therefore, the hunt begins.
 
