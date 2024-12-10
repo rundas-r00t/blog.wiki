@@ -30,7 +30,7 @@ from here, i followed the instructions, using combined statements, such as:
   curl https://curlingfun:9090 -k -d "skip=bow" -b "end=10" --header "Hack:12ft"
 </details>
 
-then, to answer the 2nd question, repeat the same syntax from step 6 of the regular challenge
+then, to answer the 2nd question, repeat the same syntax from step 7 of the regular challenge
 
 <details>
   <summary>Spoiler Alert</summary>
