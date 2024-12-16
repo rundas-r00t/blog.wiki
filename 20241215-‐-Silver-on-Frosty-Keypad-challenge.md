@@ -11,7 +11,7 @@ being the stubborn person that i am, however, i utilized ChatGPT to provide me a
 i spent a great deal of time checking the debugger for similar possibilities of injection, like we saw with the Elf Minder 9000. this too, unfortunately, was waste of time because i didn't see any way to manipulate the data.
 
 on to the post-it note, which had groups of numbers: 2:6:1, 4:19:3, 6:1:1, 3:10:4, 14:8:3.
-this screamed 'page,word,letter' to me, so off we hunt, using DevTools this time to more easily deal with the page changes, since the code for the book (and the static text for each page) was listed in the main.js for frost-y-book.com
+this screamed 'page/word/letter' to me, so off we hunt, using DevTools this time to more easily deal with the page changes, since the code for the book (and the static text for each page) was listed in the main.js for frost-y-book.com
 
 the major hang-up i had at this stage was for 4:19:3, because on page 4, there is a hyphenated word "new-fallen", which i considered to be two words. this is incorrect. hyphenated words are considered single words. thus, i decoded the 19th word/3rd letter incorrectly as a 3, instead of 2. this led me to believe that possible the 3 was a hidden number, and i should be trying 2,3,6,7,8. the drawback to this, is that there is 120 different sets of unique digits (5! permutations), and as we all know... ain't nobody got time for that.
 
