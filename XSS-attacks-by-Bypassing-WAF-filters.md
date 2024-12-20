@@ -12,7 +12,9 @@ XSS WAF bypasses
 if you get a block, try different variations of the below, removing each keyword individually (basic troubleshooting steps) so you can figure out which keyword (or combination of) has the block. this will give you clues into how to change the syntax so that you can bypass the WAF
 
 `<img src=x onerror=prompt()>`
+
 `<img src=x onmouseover=prompt()>`
+
 `<im"g s"rc=x on"error=prom"pt()>`
 
 also try with just <> or the payload without <>. this will add to the blocked/passed variations. again, try base64 or URL encodings to see if encoded messages can be passed through.
