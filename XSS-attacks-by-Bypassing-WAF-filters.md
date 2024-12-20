@@ -34,7 +34,7 @@ sometimes quotes will be filtered, so this allows you to break up your payload a
 `<im"g s"rc=x on"error=prom"pt()>`
 `//this example is for when the WAF filtered "`
 
-plop payloads into search forms, or any type of input box. you can also add it to URL parameters if you have the `search?q=` statement is a valid statment for the webapp in the URL bar.
+plop payloads into search forms, or any type of input box. you can also add it to URL parameters if the `search?q=` statement is a valid statment in the URL bar of the webapp.
 
 the `prompt()` pop-up is a proof of concept (PoC) for the attack. once the WAF is bypassed and you get the prompt, you can then run simple JS scripts to: create keyloggers; steal session cookies from the server and proceed to session hijacks; hijack the timeout logout message with a poisoned URL that goes to a fake log-in page to log-in again; deface the website by changing the HTML, or scan internal/corporate IP's that the webapp might be connected to and attempt to pivot to those IPs.
 
