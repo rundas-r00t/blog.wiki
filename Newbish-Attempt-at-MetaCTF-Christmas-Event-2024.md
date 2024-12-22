@@ -4,12 +4,14 @@ This was a very big challenge for me. I am still very fresh on my journey into c
 
 the other puzzles were not so easy. I think i was on the right track for many of them, but I always feel like i'm getting 50-80% of the way there and can't get to the finish line. this will improve as time goes on. I am very new to CtF's in general, so i have no knowledge to fall back on like 'oh yeah this looks similar to this other challenge i've already completed'- type scenario. Here is the list of my attempts and struggles:
 
-Santa's Digital Photo Gallery:
+**Santa's Digital Photo Gallery:**
+
 this was difficult for me because the site was overloaded and i didn't get my custom URL to actually see the webpage until the whole contest was over (and the flag submission boxes were removed). just looking at the source code implied that this site was vulnerable to a PHP Object Injection; however i have not yet learned what exactly that is nor how to take advantage of it. It is also vulnerable to a Path Traversal (/../../), but i, again, couldn't figure out how to do it. another vulnerability for this fake webpage was XSS and CSRF, but i have not yet learned in school how to do that. I know the rudimentary checks for [XSS WAF Bypass](https://github.com/rundas-r00t/blog/wiki/XSS-attacks-by-Bypassing-WAF-filters), but without the webpage available, i had no way of delivering the payload.
 
 In addition to this, it looked like the files contained a Dockerfile, but i'm not well-versed in Docker yet and couldn't figure out how to make my own image file and then host the webpage at localhost:8080. i made numerous attempts, utilizing walkthroughs and reaching out to collegues who i know use Docker, but with every attempt I was met with an error of some sort. i wasted so much time trying to figure this out, and not wanting to waste even more, i moved onto the next challenge.
 
-Backchimney:
+**Backchimney:**
+
 a clever christmas pun on 'backdoor'. this was beyond my understanding. you are given a set of files, which I had never seen before nor did i know how to manipulate. with stress mounting, i tried to view the files in plaintext, but they were garbled aside from some ASCII that showed: 
 
 ![image](https://github.com/user-attachments/assets/b7732148-110c-410b-960d-532c86af56be)
@@ -21,7 +23,8 @@ a clever christmas pun on 'backdoor'. this was beyond my understanding. you are 
 
 at this point, the stress and anxiety from failing so hard was getting to me. in restrospect, i should've used `strings` on each of the files to get a better idea of what they do. that atleast would've been a better starting point than opening them in Mousepad or w/e...
 
-Checking It Twice:
+**Checking It Twice:**
+
 this was a webapp that had a search box which checked names on a naughty/nice list and let you know where the name resided. the source code was provided, and this time i was given a URL to load the page (yay!). Seeing the search form, i immediately went to the SQL and XSS payloads that i'm familiar with, but unfortunately couldn't get anything to work still. all of these attacks failed:
 
 `john,doe'; show databases; --`
@@ -58,7 +61,8 @@ it was quite unfortunate that i couldn't figure this out. and this challenge is 
 
 feeling quite discouraged, i sondered on to the next challenge.
 
-Hot Coco Cold Winter:
+**Hot Coco Cold Winter:**
+
 this was a GDB/pwndb challenge where you are given a binary file. using my most excellent Assembly skills, i started up pwndb and put a break on main, and began nexting. looking through the steps, the code appeared to be looking for a /tmp/flag.txt file, which did not exist on my local machine, and therefore produced errors. that is, until i manually created the file and put in the word 'hot'. when the binary asked for teh secret passphrase, and i entered 'hot', it gave a success message. 
 
 ![image](https://github.com/user-attachments/assets/9199ded6-d2d4-43a0-b82e-bca7b437044d)
