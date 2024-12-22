@@ -82,7 +82,7 @@ fgets to collect user input:
 
 ![image](https://github.com/user-attachments/assets/989eab4b-d0e6-4c8c-bd6d-5be8def1b717)
 
-content of the flag.txt is /* 'hot\,' */
+content of the flag.txt is /* 'hot\\n,' */
 
 ![image](https://github.com/user-attachments/assets/2a58cde5-c1f1-47b7-ad62-bf46572c55c8)
 
