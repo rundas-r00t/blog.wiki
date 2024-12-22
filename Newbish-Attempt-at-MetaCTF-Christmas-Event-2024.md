@@ -117,4 +117,4 @@ fgets is vulnerable to buffer overflow, something that didn't click during the m
 
 but i couldn't figure out how to do that. in retrospect, i should have just submitted a giant blob of text to trigger the overflow and hopefully get the program to spit out the flag that way. 
 
-at this point, the contest was over and i had ran out of time. this was great experience for me to lean on what i've learned so far and try slightly augmented payloads, etc. to see what could work. I plan on this to only get easier as time goes on, and hopefully i'll be less disheartened in the future and more clearheaded when a buffer overflow is staring me in the face, for example.
+at this point, the contest was over and i had ran out of time. this was great experience for me to lean on what i've learned so far and try slightly augmented payloads, etc. to see what could work. I plan on this to only get easier as time goes on, and hopefully i'll be less disheartened in the future and more clearheaded when a buffer overflow is staring me in the face.
