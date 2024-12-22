@@ -71,33 +71,43 @@ this was a GDB/pwndb challenge where you are given a binary file. using my most 
 
 
 fopen to open the file and read the contents:
+
 ![image](https://github.com/user-attachments/assets/170bba0a-9169-4070-a162-6791b83fa215)
 
-prompt to enter in the secret word:
+intro text to the challenge:
+
 ![image](https://github.com/user-attachments/assets/59c308d9-8632-4552-b504-d2138d0f3ef7)
 
-fgets to collect user input
+fgets to collect user input:
+
 ![image](https://github.com/user-attachments/assets/989eab4b-d0e6-4c8c-bd6d-5be8def1b717)
 
 content of the flag.txt is /* 'hot\,' */
+
 ![image](https://github.com/user-attachments/assets/2a58cde5-c1f1-47b7-ad62-bf46572c55c8)
 
 'Enter your guess:'
+
 ![image](https://github.com/user-attachments/assets/64c47625-9efa-4d29-b0d4-e1d06791b1d0)
 
 ![image](https://github.com/user-attachments/assets/2e1dd89d-1895-4b83-b8d0-e8ff0a941296)
 
 fgets collecting input:
+
 ![image](https://github.com/user-attachments/assets/37e09c23-c9e8-402c-b11b-537f0951cfaf)
+
 ![image](https://github.com/user-attachments/assets/da8ab6d3-54bd-4071-8119-f6ab6580a0fb)
 
 one of these is user input and the other is from flag.txt:
+
 ![image](https://github.com/user-attachments/assets/618c4509-b89e-409d-830d-23e75bc5d941)
 
 moving data on/off the stack to compare matching bits of the strings:
+
 ![image](https://github.com/user-attachments/assets/9e3f25f9-c485-42b6-b02c-bae219df64f7)
 
 the check passes and we get the success message:
+
 ![image](https://github.com/user-attachments/assets/0e079644-07ee-451c-bfcf-433806f4b2bb)
 
 
