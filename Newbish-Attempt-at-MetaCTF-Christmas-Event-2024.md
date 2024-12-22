@@ -12,9 +12,11 @@ In addition to this, it looked like the files contained a Dockerfile, but i'm no
 
 **Backchimney:**
 
-a clever christmas pun on 'backdoor'. this was beyond my understanding. you are given a set of files, which I had never seen before nor did i know how to manipulate. with stress mounting, i tried to view the files in plaintext, but they were garbled aside from some ASCII that showed: 
+a clever christmas pun on 'backdoor'. this was beyond my understanding. you are given a set of files, which I had never seen before nor did i know how to manipulate. 
 
 ![image](https://github.com/user-attachments/assets/b7732148-110c-410b-960d-532c86af56be)
+
+with stress mounting, i tried to view the files in plaintext, but they were garbled aside from some ASCII that showed: 
 
 ![image](https://github.com/user-attachments/assets/f21e4f15-1797-4d31-a80e-d6ec7e029eaf)
 
