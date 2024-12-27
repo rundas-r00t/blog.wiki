@@ -38,7 +38,7 @@ send payload from attacker1 terminal:
 * pivotip is a server, say 44.44.44.44, that you've already compromised but has different firewall settings from the webserver, and communicates with the webserver.
 * attacker2ip is 1.1.1.1
 
-attacker has 2 terminals open, one for the payload, and one for the double-listener. starting with the double-listener's terminal, make the namedpipe and start netcat:
+attacker has 2 terminals open, one for the payload, and one for the double-listener. starting with the double-listener's terminal, make the namedpipe and set up the double-listener:
 
 `mkfifo attpipe`
 
