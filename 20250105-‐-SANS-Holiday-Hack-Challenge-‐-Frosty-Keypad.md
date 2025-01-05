@@ -32,7 +32,7 @@ then i clicked the 'Start Attack' button, which produces a pop-up of all the att
 
 ![image](https://github.com/user-attachments/assets/72365ab1-8fa2-4658-a89f-6b24ffa10dd5)
 
-Notice this shows 1024 total iterations. this will take FOREVER if you're using the free/community version of Burp, because as the completion percentage increases, the iterations become throttled. i did not want to wait this long, and i noticed that Burp was not respecting the 'repeat one digit twice' that would have liked to stipulate, but couldn't figure out how. i did not see any hashcat-like masking that i could take advantage of. this is why i had so many possibilities, because Burp will happily repeat a digit 3 or 4 times as shown here:
+Notice this shows 1024 total iterations. this will take FOREVER if you're using the free/community version of Burp, because as the completion percentage increases, the iterations become throttled. i did not want to wait this long, and i noticed that Burp was not respecting the 'repeat one digit twice' that i would have liked to stipulate, but couldn't figure out how. i did not see any hashcat-like masking that i could take advantage of. this is why i had so many possibilities, because Burp will happily repeat a digit 3 or 4 times as shown here:
 
 ![image](https://github.com/user-attachments/assets/f6cec455-dc1b-48ab-9b61-fe3baea51a87)
 ![image](https://github.com/user-attachments/assets/c3ad8826-a0e4-4aa6-993a-ae115f5381ad)
