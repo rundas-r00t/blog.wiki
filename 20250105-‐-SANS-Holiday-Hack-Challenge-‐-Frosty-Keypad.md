@@ -11,7 +11,7 @@ fixing this in paint (b/c i'm not a photoshop/gimp guru) results in this image:
 
 ![image](https://github.com/user-attachments/assets/316d765d-ea26-466e-9a5c-71845f31cedb)
 
-i did a little bit of research with ChatGPT, who said that the writing refers to aserial communication setup, likely for an RS-232 configuration:
+i did a little bit of research with ChatGPT, who said that the writing refers to a serial communication setup, likely for an RS-232 configuration:
 * A high-speed connection with 115200 bps.
 * Error-checking with EVEN parity.
 * 7 bits of actual data per frame.
