@@ -41,9 +41,9 @@ i also found dark-mode in Burp :-D:
 
 ![image](https://github.com/user-attachments/assets/d9741e9f-4b74-452a-980a-b2debe487d03)
 
-sooo sloooowwww....this is U-N-A-C-C-E-P-T-A-B-L-E !!! why? b/c AIN'T NOBODY GOT TIME FO DAT!! 
+sooo sloooowwww....this is U-N-A-C-C-E-P-T-A-B-L-E !!! why? b/c AIN'T NOBODY GOT TIME FOR THAT!! 
 
-![image](https://github.com/user-attachments/assets/0aa3f56a-0387-4fc3-9fc8-d98d10295631)
+![image](https://github.com/user-attachments/assets/030b5428-a635-47b3-a8f9-7216eb04ba53)
 
 
 so, i canceled this attack. i played around with different payload types until i saw the 'simple list' option. ahHA! i can give it a list of payloads to try! perfect!
