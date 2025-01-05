@@ -2,7 +2,7 @@ https://rumble.com/v667ir7-sans-holiday-hack-episode-7.html
 
 on the last attempt at this challenge, I obtained Silver by punching in the proper digits that cooresponded to the fingerprints on the keys (visible after collecting the UV flashlight). Today, we're going for gold.
 
-After getting silver, you get an item "One Thousand Little Teeny Tiny Shredded Pieces of Paper", which includes a link to a zip file: https://holidayhackchallenge.com/2024/shreds.zip This is to be used in tandem with [Arnydo's Heuristic Edge Detection script](https://gist.github.com/arnydo/5dc85343eca9b8eb98a0f157b9d4d719) to reassemble the shredded image back into it's proper form. unfortunately, the image is still distorted, sliced into a third and mirrored horizontally:
+After getting silver, you get an item "One Thousand Little Teeny Tiny Shredded Pieces of Paper", which includes a link to a zip file: https://holidayhackchallenge.com/2024/shreds.zip ..This is to be used in tandem with [Arnydo's Heuristic Edge Detection script](https://gist.github.com/arnydo/5dc85343eca9b8eb98a0f157b9d4d719) to reassemble the shredded image back into it's proper form. unfortunately, the image is still distorted, sliced into a third and mirrored horizontally:
 
 ![image](https://github.com/user-attachments/assets/f0cca03d-85ee-4cb9-ac11-f0201ff3883c)
 
