@@ -69,7 +69,7 @@ what if we
 </details>
 
 -----------------------------------------------------------------------------------------------
--------------------------------------------Side Note-------------------------------------------
+-------------------------------------Side Note-------------------------------------
 -----------------------------------------------------------------------------------------------
 
 at this point in the video, i used the proper technique, but i used it on the wrong message. I thought i was using a success message, but if you look closely at the text, it shows this error message:
@@ -81,7 +81,7 @@ I did not notice this, mainly because our first attempt was successful, and i th
 lesson learned from this is always read with a critical eye and don't assume that the GUI action you're seeing out of the corner of your eye is consistent.
 
 -----------------------------------------------------------------------------------------------
----------------------------------------End Side Note-------------------------------------------
+-----------------------------End Side Note---------------------------------
 -----------------------------------------------------------------------------------------------
 
 YES! AMAZING! 
