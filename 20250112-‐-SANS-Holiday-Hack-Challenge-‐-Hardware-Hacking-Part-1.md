@@ -1,6 +1,6 @@
 video here: https://rumble.com/v68kyw1-sans-holiday-hack-episode-8.html
 
-This challenge introduces a UART controller, which is a device translates signals from serial to USB. 
+This challenge introduces a UART controller, which is a device that translates signals from serial to USB. 
 
 ![image](https://github.com/user-attachments/assets/b60f7508-802c-4941-b855-3923c8f0ec04)
 
