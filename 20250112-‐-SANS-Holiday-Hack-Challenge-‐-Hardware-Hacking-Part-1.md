@@ -82,7 +82,7 @@ I did not notice this, mainly because our first attempt was successful, and i th
 lesson learned from this is always read with a critical eye and don't assume that the GUI action you're seeing out of the corner of your eye is consistent.
 
 -----------------------------------------------------------------------------------------------
-----------------------------------------------------------End Side Note--------------------------------------------------------------
+---------------------------------------------------------End Side Note-------------------------------------------------------------
 
 -----------------------------------------------------------------------------------------------
 
