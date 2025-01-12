@@ -5,7 +5,7 @@ This challenge introduces a UART controller, which is a device that translates s
 ![image](https://github.com/user-attachments/assets/b60f7508-802c-4941-b855-3923c8f0ec04)
 
 
-it seems pretty straight forward enough.. the manual above gives you some clues how to set it up, as well as the image we reconstructed from the prior challege, using the Heuristic Edge Detection python script:
+it seems pretty straight forward enough.. the manual above gives you some clues how to set it up, as well as the image we reconstructed from the prior challenge, using the Heuristic Edge Detection python script:
 
 ![image](https://github.com/user-attachments/assets/e72dbc54-40ad-42d0-af86-9874318c4460)
 
@@ -80,7 +80,7 @@ I did not notice this, mainly because our first attempt was successful, and i th
 lesson learned from this is always read with a critical eye and don't assume that the GUI action you're seeing out of the corner of your eye is consistent.
 
 -----------------------------------------------------------------------------------------------
--------------------------------------------Side Note-------------------------------------------
+---------------------------------------End Side Note-------------------------------------------
 -----------------------------------------------------------------------------------------------
 
 YES! AMAZING! 
