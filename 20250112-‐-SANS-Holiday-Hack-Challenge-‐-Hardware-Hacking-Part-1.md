@@ -69,7 +69,7 @@ what if we
 </details>
 
 -----------------------------------------------------------------------------------------------
--------------------------------------Side Note-------------------------------------
+-------------------------------------------Side Note-------------------------------------------
 
 -----------------------------------------------------------------------------------------------
 
@@ -82,7 +82,7 @@ I did not notice this, mainly because our first attempt was successful, and i th
 lesson learned from this is always read with a critical eye and don't assume that the GUI action you're seeing out of the corner of your eye is consistent.
 
 -----------------------------------------------------------------------------------------------
------------------------------End Side Note---------------------------------
+---------------------------------------End Side Note-------------------------------------------
 
 -----------------------------------------------------------------------------------------------
 
@@ -100,7 +100,9 @@ lesson learned from this is always read with a critical eye and don't assume tha
 
 ![image](https://github.com/user-attachments/assets/175d1a45-0153-4b98-8094-cc213c523d8a)
 
+
+Who knew replay attacks were so easy?
 </details>
 
 
-Who knew replay attacks were so easy? Gold ftw!
+ Gold ftw!
