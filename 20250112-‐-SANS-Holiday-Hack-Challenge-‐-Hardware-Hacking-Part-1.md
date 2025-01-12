@@ -70,6 +70,7 @@ what if we
 
 -----------------------------------------------------------------------------------------------
 -------------------------------------Side Note-------------------------------------
+
 -----------------------------------------------------------------------------------------------
 
 at this point in the video, i used the proper technique, but i used it on the wrong message. I thought i was using a success message, but if you look closely at the text, it shows this error message:
@@ -82,13 +83,15 @@ lesson learned from this is always read with a critical eye and don't assume tha
 
 -----------------------------------------------------------------------------------------------
 -----------------------------End Side Note---------------------------------
+
 -----------------------------------------------------------------------------------------------
 
-YES! AMAZING! 
+
 
 <details>
   <summary>Spoiler Alert</summary>
-   
+   YES! AMAZING! 
+
 ![image](https://github.com/user-attachments/assets/668770da-7831-47b8-9277-6c08886affb2)
 
 ![image](https://github.com/user-attachments/assets/60242b5e-c081-4428-af74-e215aec64bbf)
