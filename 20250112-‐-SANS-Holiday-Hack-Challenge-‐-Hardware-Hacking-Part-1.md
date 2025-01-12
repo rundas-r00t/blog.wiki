@@ -17,13 +17,13 @@ between these two pieces of info, and a little experimentation with the wires an
   <summary>Spoiler Alert</summary>
    swapping the connections for TX-R and RX-T, as these pins are swapped on the motherboard you're hooking into.
 
-![image](https://github.com/user-attachments/assets/12f07cc8-3683-4a73-a2ba-1ab125b81446)
+![image](https://github.com/user-attachments/assets/12f07cc8-3683-4a73-a2ba-1ab125b81446) ![image](https://github.com/user-attachments/assets/081c947b-5498-4344-8db3-12db9d8c3ac2)
 
 opening Dev Tools while you're connecting the wires will give you an 'All Pinned Up' message when you've attached the proper pins correctly:
 
 ![image](https://github.com/user-attachments/assets/1beb7297-98f2-4600-9d4a-a6bceb56a1a4)
 
-![image](https://github.com/user-attachments/assets/081c947b-5498-4344-8db3-12db9d8c3ac2)
+
 
 ![image](https://github.com/user-attachments/assets/1e87141b-63c9-4e17-9987-105adf6d25f6)
 
