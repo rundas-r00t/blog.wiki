@@ -15,7 +15,7 @@ between these two pieces of info, and a little experimentation with the wires an
 
 <details>
   <summary>Spoiler Alert</summary>
-   swapping the connections for TX-R and RX-T, as these pins are swapped on the motherboard you're hooking into.
+   swapping the connections for TX,T,RX,R (TX<->R and RX<->T), as these pins are swapped on the motherboard you're hooking into.
 
 ![image](https://github.com/user-attachments/assets/12f07cc8-3683-4a73-a2ba-1ab125b81446) ![image](https://github.com/user-attachments/assets/081c947b-5498-4344-8db3-12db9d8c3ac2)
 
