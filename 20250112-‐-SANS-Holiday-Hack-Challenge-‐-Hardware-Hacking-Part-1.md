@@ -52,7 +52,7 @@ This is the message sent to the server `https://hhc24-hardwarehacking.holidayhac
 ![image](https://github.com/user-attachments/assets/913a5211-1add-4ca6-86a5-78dc63fa4228)
 
 
-!!!!! there are two versions of the game! /api/v1 and /api/v2  ...the comments imply that v1 is vulnerable to brute-forcing, but obviously we're not dealing with password attacks here. but what if we  <details> <summary>Spoiler Alert</summary>do a replay attack, and replay the success message we got from the v2 instance over to the v1 instance? </details> let's try it out. 
+!!!!! there are two versions of the game! /api/v1 and /api/v2  ...the comments imply that v1 is vulnerable to brute-forcing, but obviously we're not dealing with password attacks here. but what if we  <details> <summary>Spoiler Alert</summary>edit the HTTP header to send the data to the v1 server?</details> let's try it out. 
 
 heading back to the Network tab, selecting the Silver 200-Success message, and clicking the Resend button on the right allows us some editing options for the message:
 
@@ -101,7 +101,7 @@ lesson learned from this is always read with a critical eye and don't assume tha
 ![image](https://github.com/user-attachments/assets/175d1a45-0153-4b98-8094-cc213c523d8a)
 
 
-Who knew replay attacks were so easy?
+Who knew it could be that easy?
 </details>
 
 
