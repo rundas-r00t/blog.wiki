@@ -73,7 +73,7 @@ what if we
 
 -----------------------------------------------------------------------------------------------
 
-at this point in the video, i used the proper technique, but i used it on the wrong message. I thought i was using a success message, but if you look closely at the text, it shows this error message:
+at this point in the video (around the 1:13:00 mark), i used the proper technique, but i used it on the wrong message. I thought i was using a success message, but if you look closely at the text, it shows this error message:
 
 ![image](https://github.com/user-attachments/assets/722ed806-496b-46c7-9b7a-0c7da3af2e94)
 
