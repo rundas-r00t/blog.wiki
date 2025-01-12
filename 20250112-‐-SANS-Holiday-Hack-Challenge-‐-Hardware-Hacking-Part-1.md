@@ -24,6 +24,7 @@ opening Dev Tools while you're connecting the wires will give you an 'All Pinned
 ![image](https://github.com/user-attachments/assets/1beb7297-98f2-4600-9d4a-a6bceb56a1a4)
 
 
+per the manual, need to set voltage to 3v otherwise you might see some smoke :-[]
 
 ![image](https://github.com/user-attachments/assets/1e87141b-63c9-4e17-9987-105adf6d25f6)
 
