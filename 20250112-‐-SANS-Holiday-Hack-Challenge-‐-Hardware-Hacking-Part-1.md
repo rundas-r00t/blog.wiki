@@ -105,4 +105,4 @@ Who knew it could be that easy?
 </details>
 
 
- Gold ftw!
+some might call this a replay attack, some might call it a downgrade attack... imo it's a bit of both, but regardless it's ** Gold ftw!**
