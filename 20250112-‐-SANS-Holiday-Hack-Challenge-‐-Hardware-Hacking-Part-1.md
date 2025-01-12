@@ -75,14 +75,14 @@ what if we
 
 at this point in the video (around the 1:13:00 mark), i used the proper technique, but i used it on the wrong message. I thought i was using a success message, but if you look closely at the text, it shows this error message:
 
-![image](https://github.com/user-attachments/assets/722ed806-496b-46c7-9b7a-0c7da3af2e94)
+![image](https://github.com/user-attachments/assets/722ed806-496b-46c7-9b7a-0c7da3af2e94) (video timestamp 1:17:45)
 
 I did not notice this, mainly because our first attempt was successful, and i though the black pop-up would always contain a success message, and if you failed there would be no pop-up at all. I then spent some time going back and forth, wondering why it wasn't working, and ended up trying SamanthaCtF's instructions, which included a lot of typing that really wasn't even necessary, as per the steps below.
 
 lesson learned from this is always read with a critical eye and don't assume that the GUI action you're seeing out of the corner of your eye is consistent.
 
 -----------------------------------------------------------------------------------------------
----------------------------------------------------------End Side Note-------------------------------------------------------------
+-----------------------------------------------------------End Side Note-----------------------------------------------------------
 
 -----------------------------------------------------------------------------------------------
 
