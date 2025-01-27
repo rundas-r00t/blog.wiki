@@ -52,10 +52,9 @@ let's check out the database by `sqlite3 access_cards` and then `.tables`:
 the access_cards table seems fairly obvious, it's going to house all the cards. this is the table we will need to manipulate later to `INSERT INTO` once we have the HMAC info. let's check out the config table by typing `select * from config;`"
 
 
-<details>
-  <summary>Spoiler Alert</summary>
+
 ![image](https://github.com/user-attachments/assets/d2c69e1a-f5f2-4950-b0fa-b9bf291a872c)
-</details>
+
 
 AH! we have the information we need! ...the only problem is that i don't know the process of how to use this information with Cyberchef to generate the custome HMAC. at this point, if you know how to use it, getting gold should be trivial. For me, however, I will have to do some research and try again on Episode 10 to see if i can win the GOOOOOOOOLLLLLLLLLD!
 
