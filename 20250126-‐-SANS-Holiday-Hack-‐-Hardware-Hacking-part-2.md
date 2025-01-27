@@ -14,7 +14,7 @@ dang, it really is that easy.. typing `history` into the console revieals a hist
 
 <details>
   <summary>Spoiler Alert</summary>
-11\ \ \ \ \ \ \ \ \ \ \ slh --passcode CandyCaneCrunch77 --set-access 1 --id 143
+11           slh --passcode CandyCaneCrunch77 --set-access 1 --id 143
 </details>
 
 Now that we've found the missing password, we can create the new ID card with a quick one-liner. lets do it:
