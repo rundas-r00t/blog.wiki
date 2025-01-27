@@ -4,24 +4,24 @@ the challenge presents you with a linux terminal and a method to create new ID c
 
 ![image](https://github.com/user-attachments/assets/2ab3da77-4b97-4c69-8654-15764a2d369d)
 
-the elf wants you to create a new ID card using ID=42, but we also need to find the missing password. after poking around the directories and trying to cat and grep with no success (partially b/c the terminal uses 'egrep', not 'grep'), i had to look at the Elf Hints from the information menu:
+the elf wants you to create a new ID card using ID=42, but we also need to find the missing password. after poking around the directories and trying to cat and grep with no success (partially b/c the terminal uses `egrep`, not `grep`), i had to look at the Elf Hints from the information menu:
 
 ![image](https://github.com/user-attachments/assets/504cf9bc-cc8a-4bc7-b738-87f562b31aff)
 
-dang, it really is that easy.. typing 'history' into the console revieals a history list with the missing passcode
+dang, it really is that easy.. typing `history` into the console revieals a history list with the missing passcode
 
 ![image](https://github.com/user-attachments/assets/4729fec9-525e-4cd1-b8c9-7fcda7b6945a)
 
 <details>
   <summary>Spoiler Alert</summary>
-11    slh --passcode CandyCaneCrunch77 --set-access 1 --id 143
+`11    slh --passcode CandyCaneCrunch77 --set-access 1 --id 143`
 </details>
 
 Now that we've found the missing password, we can create the new ID card with a quick one-liner. lets do it:
 
 <details>
   <summary>Spoiler Alert</summary>
-  slh --id 42 --passcode CandyCaneCrunch77 --set-access 1
+`  slh --id 42 --passcode CandyCaneCrunch77 --set-access 1`
 </details>
 
 ![image](https://github.com/user-attachments/assets/2c0153f0-15a6-4a67-8c97-887a91a7c001)
