@@ -58,8 +58,11 @@ the access_cards table seems fairly obvious, it's going to house all the cards. 
 <details>
 <summary>Spoiler Alert</summary>
 1|hmac_secret|9ed1515819dec61fd361d5fdabb57f41ecce1a5fe1fe263b98c0d6943b9b232e
+
 2|hmac_message_format|{access}{uuid}
+
 3|admin_password|3a40ae3f3fd57b2a4513cca783609589dbe51ce5e69739a33141c5717c20c9c1
+
 </details>
 
 AH! we have the information we need! ...the only problem is that i don't know the process of how to use this information with Cyberchef to generate the custome HMAC. at this point, if you know how to use it, getting gold should be trivial. For me, however, I will have to do some research and try again on Episode 10 to see if i can win the GOOOOOOOOLLLLLLLLLD!
