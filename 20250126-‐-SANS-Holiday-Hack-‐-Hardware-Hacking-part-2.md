@@ -57,6 +57,7 @@ the access_cards table seems fairly obvious, it's going to house all the cards. 
 
 <details>
 <summary>Spoiler Alert</summary>
+
 1|hmac_secret|9ed1515819dec61fd361d5fdabb57f41ecce1a5fe1fe263b98c0d6943b9b232e
 
 2|hmac_message_format|{access}{uuid}
