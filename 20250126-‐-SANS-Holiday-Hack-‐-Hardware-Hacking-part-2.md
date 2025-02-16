@@ -68,4 +68,9 @@ the access_cards table seems fairly obvious, it's going to house all the cards. 
 
 AH! we have the information we need! ...the only problem is that i don't know the process of how to use this information with Cyberchef to generate the custome HMAC. at this point, if you know how to use it, getting gold should be trivial. For me, however, I will have to do some research and try again on Episode 10 to see if i can win the GOOOOOOOOLLLLLLLLLD!
 
+--edit/update--
+
+the recipe i was using was correct, but the output was not correct, and i have no idea why. on the [this stream](https://rumble.com/v6lk3cy-sans-2024-holiday-hack-is-over-time-for-some-picoctf.html), even though the audio didn't come through on the recording, i point out that on one tab, i have an 'output' field with a magic wand next to it, and on my original recipe, the magic wand thing isn't there. all other aspects of the page are the same, yet the output is different. I still have no idea why this is the case. but this is what was tripping me up..the methodology was correct, but the output from CyberChef was different. 
+
+SANS 2024 Holiday Hack is officially over, so we're having to move on to PicoCtf!
 
