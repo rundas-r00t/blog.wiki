@@ -100,7 +100,11 @@ As you can see, we have one line showing again and again and again. So i took a 
 continuing my ` strings|grep ` investigation, i then tried 
 <details>
   <summary>Click to reveal</summary>
-` strings memdump.mem | grep 'NAME=' ` to see if we could get a computer name:
+
+` strings memdump.mem | grep 'NAME=' ` 
+
+to see if we could get a computer name:
+
 ![image](https://github.com/user-attachments/assets/0ec6065c-581e-4e2f-a4c6-602385065ea0)
 
 
