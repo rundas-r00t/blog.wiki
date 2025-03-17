@@ -80,10 +80,10 @@ i took a moment to scan through the output to find a handful of Trojans from And
 
 <details>
   <summary>Click to reveal</summary>
-`strings memdump.mem | grep 'OS=' 
+` strings memdump.mem | grep 'OS= ' 
 
 </details>
-, which i guessed that the `=` would provide me with more solid info:
+, which i guessed that the ` = ` would provide me with more solid info:
 
 <details>
   <summary>Click to reveal</summary>
@@ -95,10 +95,10 @@ i took a moment to scan through the output to find a handful of Trojans from And
 
 As you can see, we have one line showing again and again and again. So i took a guess that this was the proper machine, and it was! hooray! one question down.
 
-continuing my `strings|grep` investigation, i then tried 
+continuing my ` strings|grep ` investigation, i then tried 
 <details>
   <summary>Click to reveal</summary>
-`strings memdump.mem | grep 'NAME='` to see if we could get a computer name:
+` strings memdump.mem | grep 'NAME=' ` to see if we could get a computer name:
 ![image](https://github.com/user-attachments/assets/0ec6065c-581e-4e2f-a4c6-602385065ea0)
 
 
