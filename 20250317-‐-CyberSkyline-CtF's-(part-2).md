@@ -34,7 +34,7 @@ at this point, inside your `venv`, you can run volatility without issue. however
 
 `#!/bin/bash`
 
-`\# Change this to the actual path of your cloned volatility3 folder:`
+`# Change this to the actual path of your cloned volatility3 folder:`
 
 `VOL_PATH="$HOME/volatility3"`
 
