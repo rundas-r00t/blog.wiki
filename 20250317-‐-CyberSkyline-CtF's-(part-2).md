@@ -80,9 +80,11 @@ i took a moment to scan through the output to find a handful of Trojans from And
 
 <details>
   <summary>Click to reveal</summary>
+
 ` strings memdump.mem | grep 'OS= ' 
 
 </details>
+
 , which i guessed that the ` = ` would provide me with more solid info:
 
 <details>
