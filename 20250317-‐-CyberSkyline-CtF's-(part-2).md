@@ -44,7 +44,7 @@ at this point, inside your `venv`, you can run volatility without issue. however
 
 `deactivate `
 
-make sure that your `vol` bash file is listed in `~/bin`. we will reference this file in out `vol` command. 
+make sure that your `vol` bash file is listed in `~/bin`. we will reference this file in our `vol` command. 
 
 make the file executable: ` chmod +x ~/bin/vol`
 
