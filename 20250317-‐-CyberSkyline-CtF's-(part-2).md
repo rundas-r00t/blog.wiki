@@ -32,12 +32,17 @@ At this point, ChatGPT had me re-clone the git, and recreate the `venv` just for
 
 at this point, inside your `venv`, you can run volatility without issue. however, we just want to run it globally, and not in a `venv`. to do that, we make a `vol` bash file with these contents: 
 
-`#!/bin/bash
-\# Change this to the actual path of your cloned volatility3 folder:
-VOL_PATH="$HOME/volatility3"
-source "$VOL_PATH/venv/bin/activate"
-python3 "$VOL_PATH/vol.py" "$@"
-deactivate `
+`#!/bin/bash`
+
+`\# Change this to the actual path of your cloned volatility3 folder:`
+
+`VOL_PATH="$HOME/volatility3"`
+
+`source "$VOL_PATH/venv/bin/activate"`
+
+`python3 "$VOL_PATH/vol.py" "$@"`
+
+`deactivate `
 
 make sure that your `vol` bash file is listed in `~/bin`. we will reference this file in out `vol` command. 
 
