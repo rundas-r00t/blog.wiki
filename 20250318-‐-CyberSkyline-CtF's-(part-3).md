@@ -68,7 +68,7 @@ we have quite a few hits in the AppData folder for the attacker account. a few s
 
 ![image](https://github.com/user-attachments/assets/674ecc9e-8ea5-49ad-a35e-88f11b264b9c)
 
-`ca windows.filescan.FileScan.dump.txt | grep -i "liber8hacker" | grep -i "ntuser.dat" | sort -u`
+`cat windows.filescan.FileScan.dump.txt | grep -i "liber8hacker" | grep -i "ntuser.dat" | sort -u`
 
 ![image](https://github.com/user-attachments/assets/e465b505-f2f6-4f53-923d-1b5cbef7634f)
 
@@ -76,7 +76,7 @@ we have quite a few hits in the AppData folder for the attacker account. a few s
 </details>
 
 
-what i really want to do is to extract that `black_book.db` file. to do that, let's `cat` , `grep` and `sort -u` and make note of the memory addresses:
+this is pretty good info, but what i really want to do is to extract that `black_book.db` file and work some SQL magic. to do that, let's `cat` , `grep` and `sort -u` and make note of the memory addresses:
 
 <details>
   <summary>Click to reveal</summary>
@@ -91,7 +91,7 @@ what i really want to do is to extract that `black_book.db` file. to do that, le
 
 </details>
 
-next, let's do another bash loop and see what we can extract:
+next, let's do another bash loop with the memory addresses and see what we can extract:
 
 <details>
   <summary>Click to reveal</summary>
@@ -101,6 +101,8 @@ next, let's do another bash loop and see what we can extract:
 `for addr in 0xe0003d624b90 0xe0003e836f20 0xe0003f5a9d00 0xe0003f861960; do vol -f ../memdump.mem --output-dir output/ windows.dumpfiles --virtaddr $addr; done`
 
 
+**full disclosure**: this command tripped me up because of the order of the command. some Volatility plugins have extractions commands that are specific to the plugin, while others utilize a global extract command. if you get some errors with trying to extract files from memory addresses, coordinate with ChatGPT to easily try different orders of the commands until you get something that's error-free.
+
 ![image](https://github.com/user-attachments/assets/ef9bd35b-fd9e-408c-9032-39f713482525)
 
 ![image](https://github.com/user-attachments/assets/98b40953-a45c-46d9-a492-1ac5cc3fde42)
@@ -108,7 +110,7 @@ next, let's do another bash loop and see what we can extract:
 
 </details>
 
-now let's load up one up in `sqlite3` and see what we can see:
+now let's load up one up in `sqlite3` and see what we can see. i've chosen the `SharedCacheMap` file on whim, but my gut says that we can possibly get more info out of this file versus the others:
 
 <details>
   <summary>Click to reveal</summary>
@@ -165,6 +167,7 @@ aliases  book
 1|robert|sturm
 
 2|laura|replogle
+
 3|delmar|couch
 
 4|troy|enriquez
@@ -181,19 +184,19 @@ aliases  book
 
 10|johanna|weiland
 
-from here we can answer the 5th question "what is the real name of cloud?", by doing a nice join
+from here we can answer the 5th question, "what is the real name of "cloud"?", by doing a nice join:
 
 `SELECT book.id, book.first_name, book.last_name, aliases.alias FROM book LEFT JOIN aliases ON book.id = aliases.id; `
 
 ![image](https://github.com/user-attachments/assets/cdfd1521-7284-437c-8eb4-59de6688508a)
 
-random thought: this looks like it could be a list of customers, employees, or targets. it would be good to note this in a final report to a client.
+random thought: this looks like it could be a list of customers, employees, or targets. this info should be included in the final report to a client.
 
 </details>
 
 On to the last question.....
 
-one thing we didn't look at yet with our original vol bash loop is password hashes. let's do that now:
+one thing we didn't look at yet with our original `vol` bash loop is password hashes. let's do that now:
 
 <details>
   <summary>Click to reveal</summary>
@@ -240,9 +243,7 @@ this throws a token-length exception error, and i'm not sure why. i poked around
 
 </details>
 
-since hashcat doesn't seem to like our file, let's try John:
-
-first, let's isolate the hash into it's own file:
+since hashcat doesn't seem to like our file, let's try John. first, let's isolate the hash into it's own file:
 
 `cat crackthis.txt | awk -F: '{print $3}' > 1crack.txt`
 
