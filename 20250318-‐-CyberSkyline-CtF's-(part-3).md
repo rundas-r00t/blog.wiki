@@ -218,6 +218,9 @@ since we know this is a Windows_NT machine, it's likely that we're going to use 
 
 `hashcat -a0 -m1000 --user crackthis.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule`
 
+![image](https://github.com/user-attachments/assets/79c6aea1-bd54-4c5b-a4de-dcfc232538ac)
+
+
 this throws a token-length exception error, and i'm not sure why. i poked around with a few different options and couldn't get around the token-length exception. 
 
 
