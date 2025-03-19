@@ -1,5 +1,15 @@
 from the last entry, we were able to answer 3 of the 6 questions for the "The Book" Forensics challenge using `strings` and `grep` . offline, i was able to get Volatility3 installed into a virtual environment, by creating  new environment variables that are stored in `.zshrc`, as well as using that variable to run a custom bash command `vol` so that i run the commands easily from the command-line without needing to fire up a `venv` . if you need instructions on how to do that, please look at the prior post  [found here](https://github.com/rundas-r00t/blog/wiki/20250317-%E2%80%90-CyberSkyline-CtF's-(part-2)).
 
+from the prior challenge, we've learned:
+
+<details>
+  <summary>Click to reveal</summary>
+
+the OS (win_NT), the computer name (DESKTOP-OT97GG3), the attacker username (liber8hacker)
+
+
+</details>
+
 the 3 remaining questions are: `what is the full filepath and file of the file in interest?` , `what is the real name of 'cloud'?` , and `what is the password of the currently logged-in user?`
 
 before we run Volatility, let's `mkdir` a folder and cd to it
@@ -8,14 +18,199 @@ before we run Volatility, let's `mkdir` a folder and cd to it
 
 now that we have Volatility, let's try a handy-dandy bash loop that will give us a bunch of files of different plugins:
 
-`[~/../memdump/vol-files]$  `  `for plugin in windows.netscan.NetScan windows.pstree.PsTree windows.pslist.PsList windows.cmdline.CmdLine windows.filescan.FileScan windows.dlllist.DllList; do vol -q -f ../memdump.mem $plugin > $plugin.dump.txt; done`
+**[~/../memdump/vol-files]$    **`for plugin in windows.netscan.NetScan windows.pstree.PsTree windows.pslist.PsList windows.cmdline.CmdLine windows.filescan.FileScan windows.dlllist.DllList; do vol -q -f ../memdump.mem $plugin > $plugin.dump.txt; done`
 
+this will take a few minutes to run, as the file is 1GB. if the file hundreds of GB, it will take quite a long time to parse all the data. but, once complete, you should have files that look like this:
+
+![image](https://github.com/user-attachments/assets/7257e207-8bb6-431a-89ea-8938e0b6a1c6)
+
+now back to grepping all the files. it is useful to know some basic info prior to doing this. for example, knowing an evil IP or and evil process name definitely helps to save time. since we have neither, let's start with `head` and  `tail` and see what we can see:
+
+<details>
+  <summary>Click to reveal</summary>
+
+![image](https://github.com/user-attachments/assets/4407953f-6967-498e-9beb-52eb95304ef8)
+
+
+</details>
+
+right off the bat, we can tell we're not dealing with tons of data, since we didn't hit the `-n100` limit. basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which isn't much to go off of. let's look at some other files. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file. let's see if we can take what we know to learn some more.
+
+
+<details>
+  <summary>Click to reveal</summary>
+
+![image](https://github.com/user-attachments/assets/61cd72fb-d856-4160-a4d9-a314451504c8)
+
+
+
+</details>
+
+we have quite a few hits in the AppData folder for the attacker account. a few stand-out files to me are `black_book.db` , `ntuser.dat.LOG2` , and `ntuser.dat.LOG1`
+
+<details>
+  <summary>Click to reveal</summary>
+
+`cat windows.filescan.FileScan.dump.txt | grep -i "liber8hacker" | grep -i "desktop" | sort -u`
+
+![image](https://github.com/user-attachments/assets/674ecc9e-8ea5-49ad-a35e-88f11b264b9c)
+
+`ca windows.filescan.FileScan.dump.txt | grep -i "liber8hacker" | grep -i "ntuser.dat" | sort -u`
+
+![image](https://github.com/user-attachments/assets/e465b505-f2f6-4f53-923d-1b5cbef7634f)
+
+
+</details>
+
+
+what i really want to do is to extract that `black_book.db` file. to do that, let's cat, grep and `sort -u` and make note of the memory addresses:
+
+<details>
+  <summary>Click to reveal</summary>
+
+`cat windows.filescan.FileScan.dump.txt | grep -i "black_book.db" | sort -u`
+
+
+![image](https://github.com/user-attachments/assets/ca313cdb-164f-4ea9-a6f4-0881b887444a)
+
+</details>
+
+next, let's do another bash loop and see what we can extract:
+
+<details>
+  <summary>Click to reveal</summary>
+
+`mkdir output`
+
+`for addr in 0xe0003d624b90 0xe0003e836f20 0xe0003f5a9d00 0xe0003f861960; do vol -f ../memdump.mem --output-dir output/ windows.dumpfiles --virtaddr $addr; done`
+
+
+![image](https://github.com/user-attachments/assets/ef9bd35b-fd9e-408c-9032-39f713482525)
+
+![image](https://github.com/user-attachments/assets/98b40953-a45c-46d9-a492-1ac5cc3fde42)
+
+
+</details>
+
+now let's load up one up in `sqlite3` and see what we can see:
+
+<details>
+  <summary>Click to reveal</summary>
+
+`sqlite3 file.0xe0003d624b90.0xe0003f6d25a0.SharedCacheMap.black_book.db.vacb `
+
+
+![image](https://github.com/user-attachments/assets/249623e4-32f7-480e-ab5f-73280d44f2d1)
+
+`sqlite> .tables`
+
+aliases  book   
+
+`sqlite> PRAGMA table_info(aliases);`
+
+0|id|INTEGER|1||1
+1|alias|TEXT|1||0
+
+`sqlite> select * from aliases LIMIT 20;`
+
+1|grace
+2|wasp
+3|ace
+4|torpedo
+5|diablo
+6|liber8
+7|alpha
+8|cloud
+9|indie
+10|nobody
+
+
+`sqlite> PRAGMA table_info(book);`
+
+0|id|INTEGER|0||1
+1|first_name|TEXT|1||0
+2|last_name|TEXT|1||0
+
+
+`sqlite> SELECT * FROM book LIMIT 20;`
+
+1|robert|sturm
+2|laura|replogle
+3|delmar|couch
+4|troy|enriquez
+5|leslie|mullis
+6|tom|hess
+7|steve|scott
+8|gloria|hampton
+9|barbara|walters
+10|johanna|weiland
+
+
+</details>
+
+it looks like a list of customers. this is good to note in a final report to a client that this data was indeed compromised.
+
+one thing we didn't look at yet with our original bash loop is the hashes, since we're dealing with a `Windows_NT` system. let's do that now.
+
+<details>
+  <summary>Click to reveal</summary>
+
+(exit sqlite by pressing ^C)
+
+`cd ..`
+
+`vol -q -f ../memdump.mem windows.hashdump.Hashdump > hashes.txt`
+
+`cat hashes.txt`
+
+![image](https://github.com/user-attachments/assets/bc0b0c27-4c9d-49ee-9972-54dd95ca4f5c)
+
+
+</details>
+
+as you can see, we need to clean up the file a bit in order to have hashcat process it properly. since we only have one uer that we're interested in, we can clean this up fairly quickly using `grep` and `awk`
+
+`grep "liber" hashes.txt | awk '{print $1 ":" $3 ":" $4}' > crackthis.txt `
+
+<details>
+  <summary>Click to reveal</summary>
+
+![image](https://github.com/user-attachments/assets/58cef7ed-b542-4aad-a4cd-2d576a02fb56)
+
+
+
+</details>
+
+since we know this is a Windows_NT machine, it's likely that we're going to use the NT Hash mode `-m1000` so now, let's crack:
+
+<details>
+  <summary>Click to reveal</summary>
+
+`hashcat -a0 -m1000 --user crackthis.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule`
+
+this throws a token-length exception error, and i'm not sure why. i poked around with a few different options and couldn't get around the token-length exception. ..so on to John:
+
+
+
+</details>
+first, let's isolate the hash into it's own file:
+
+`cat crackthis.txt | awk -F: '{print $3}' > 1crack.txt`
+
+and now let's `john` it:
+
+![image](https://github.com/user-attachments/assets/9081a8dd-617b-4211-83c8-d78c9aecbe53)
+
+`john --format=NT 1crack.txt --show   `
+
+![image](https://github.com/user-attachments/assets/33df69a9-f85c-4e1b-93cb-df4816d1a819)
 
 
 
 <details>
   <summary>Click to reveal</summary>
 
+and there we go! that's the answer to the last question worth 40 points.
 
 
 </details>
