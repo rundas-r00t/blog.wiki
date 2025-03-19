@@ -50,7 +50,7 @@ basically what we're seeing is all the commandline commands that started the run
 <details>
   <summary>Click to reveal</summary>
 
-`cat windows.filescan.FileScan.dump.txt | grep -i "liber8hacker"
+`cat windows.filescan.FileScan.dump.txt | grep -i "liber8hacker" `
 
 
 ![image](https://github.com/user-attachments/assets/61cd72fb-d856-4160-a4d9-a314451504c8)
