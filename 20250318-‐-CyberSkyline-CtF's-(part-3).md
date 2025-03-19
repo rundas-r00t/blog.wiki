@@ -34,7 +34,7 @@ now back to grepping all the files. it is useful to know some basic info prior t
 
 </details>
 
-right off the bat, we can tell we're not dealing with tons of data, since we didn't hit the `-n100` limit. basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which isn't much to go off of. let's look at some other files. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file. let's see if we can take what we know to learn some more.
+basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which isn't much to go off of. let's look at some other files. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file. let's see if we can take what we know to learn some more.
 
 
 <details>
@@ -72,6 +72,9 @@ what i really want to do is to extract that `black_book.db` file. to do that, le
 
 
 ![image](https://github.com/user-attachments/assets/ca313cdb-164f-4ea9-a6f4-0881b887444a)
+
+this is the answer to question 4, being sure to add the C: to the beginning of the file path to fulfill the "full filepath" requirement of the question.
+
 
 </details>
 
@@ -145,6 +148,11 @@ aliases  book
 9|barbara|walters
 10|johanna|weiland
 
+from here we can answer the 5th question "what is the real name of cloud" by doing a nice join
+
+`SELECT book.id, book.first_name, book.last_name, aliases.alias FROM book LEFT JOIN aliases ON book.id = aliases.id; `
+
+![image](https://github.com/user-attachments/assets/cdfd1521-7284-437c-8eb4-59de6688508a)
 
 </details>
 
@@ -201,16 +209,21 @@ and now let's `john` it:
 
 ![image](https://github.com/user-attachments/assets/9081a8dd-617b-4211-83c8-d78c9aecbe53)
 
-`john --format=NT 1crack.txt --show   `
-
-![image](https://github.com/user-attachments/assets/33df69a9-f85c-4e1b-93cb-df4816d1a819)
 
 
 
 <details>
   <summary>Click to reveal</summary>
 
-and there we go! that's the answer to the last question worth 40 points.
+`john --format=NT 1crack.txt --show   `
+
+![image](https://github.com/user-attachments/assets/33df69a9-f85c-4e1b-93cb-df4816d1a819)
+
+
+
 
 
 </details>
+
+
+and there we go! that's the answer to the last question worth 40 points. "The Book"? DONE!
