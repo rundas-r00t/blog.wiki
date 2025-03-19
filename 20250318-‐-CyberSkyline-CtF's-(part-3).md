@@ -5,7 +5,11 @@ from the prior challenge, we've learned:
 <details>
   <summary>Click to reveal</summary>
 
-the type of OS: win_NT, the computer name: DESKTOP-OT97GG3, and the attacker username: liber8hacker
+*- the type of OS: win_NT
+
+*- the computer name: DESKTOP-OT97GG3
+
+*- the attacker username: liber8hacker
 
 
 </details>
