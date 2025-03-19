@@ -73,7 +73,7 @@ what i really want to do is to extract that `black_book.db` file. to do that, le
 
 ![image](https://github.com/user-attachments/assets/ca313cdb-164f-4ea9-a6f4-0881b887444a)
 
-this is the answer to question 4, being sure to add the C: to the beginning of the file path to fulfill the "full filepath" requirement of the question.
+**Note:** this is the answer to question 4, being sure to add the C: to the beginning of the file path to fulfill the "full filepath" requirement of the question.
 
 
 </details>
