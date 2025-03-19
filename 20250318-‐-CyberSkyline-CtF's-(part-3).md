@@ -22,7 +22,7 @@ the 3 remaining questions are:
 
 `what is the password of the currently logged-in user?`
 
-before we run Volatility, let's `mkdir` a folder and cd to it:
+before we run Volatility on the `memdump.mem` file, let's `mkdir` a folder and cd to it:
 
 ` mkdir vol-files; cd vol-files `
 
