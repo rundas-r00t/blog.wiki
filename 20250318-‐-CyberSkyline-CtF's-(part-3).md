@@ -101,7 +101,7 @@ next, let's do another bash loop with the memory addresses and see what we can e
 `for addr in 0xe0003d624b90 0xe0003e836f20 0xe0003f5a9d00 0xe0003f861960; do vol -f ../memdump.mem --output-dir output/ windows.dumpfiles --virtaddr $addr; done`
 
 
-**full disclosure**: this command tripped me up because of the order of the command. some Volatility plugins have extractions commands that are specific to the plugin, while others utilize a global extract command. if you get some errors with trying to extract files from memory addresses, coordinate with ChatGPT to easily try different orders of the commands until you get something that's error-free.
+**full disclosure**: this command tripped me up because of the order of the command. some Volatility plugins have extraction commands that are specific to the plugin, while others utilize a global extract command. if you get some errors with trying to extract files from memory addresses, coordinate with ChatGPT to easily try different orders of the commands until you get something that's error-free.
 
 ![image](https://github.com/user-attachments/assets/ef9bd35b-fd9e-408c-9032-39f713482525)
 
