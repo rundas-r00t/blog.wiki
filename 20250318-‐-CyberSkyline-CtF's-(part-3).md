@@ -18,7 +18,7 @@ before we run Volatility, let's `mkdir` a folder and cd to it
 
 now that we have Volatility, let's try a handy-dandy bash loop that will give us a bunch of files of different plugins:
 
-**[~/../memdump/vol-files]$    **`for plugin in windows.netscan.NetScan windows.pstree.PsTree windows.pslist.PsList windows.cmdline.CmdLine windows.filescan.FileScan windows.dlllist.DllList; do vol -q -f ../memdump.mem $plugin > $plugin.dump.txt; done`
+**[~/../memdump/vol-files]$    **   `   for plugin in windows.netscan.NetScan windows.pstree.PsTree windows.pslist.PsList windows.cmdline.CmdLine windows.filescan.FileScan windows.dlllist.DllList; do vol -q -f ../memdump.mem $plugin > $plugin.dump.txt; done`
 
 this will take a few minutes to run, as the file is 1GB. if the file hundreds of GB, it will take quite a long time to parse all the data. but, once complete, you should have files that look like this:
 
