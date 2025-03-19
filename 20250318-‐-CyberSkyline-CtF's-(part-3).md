@@ -174,9 +174,11 @@ from here we can answer the 5th question "what is the real name of cloud" by doi
 
 ![image](https://github.com/user-attachments/assets/cdfd1521-7284-437c-8eb4-59de6688508a)
 
+random thought: this looks like it could be a list of customers, employees, or targets. it iwould be good to note this in a final report to a client.
+
 </details>
 
-it looks like a list of customers. this is good to note in a final report to a client that this data was indeed compromised.
+On to the last question.....
 
 one thing we didn't look at yet with our original bash loop is the hashes, since we're dealing with a `Windows_NT` system. let's do that now.
 
