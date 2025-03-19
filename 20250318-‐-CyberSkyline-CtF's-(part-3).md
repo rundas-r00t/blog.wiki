@@ -112,40 +112,60 @@ aliases  book
 `sqlite> PRAGMA table_info(aliases);`
 
 0|id|INTEGER|1||1
+
 1|alias|TEXT|1||0
 
 `sqlite> select * from aliases LIMIT 20;`
 
 1|grace
+
 2|wasp
+
 3|ace
+
 4|torpedo
+
 5|diablo
+
 6|liber8
+
 7|alpha
+
 8|cloud
+
 9|indie
+
 10|nobody
 
 
 `sqlite> PRAGMA table_info(book);`
 
 0|id|INTEGER|0||1
+
 1|first_name|TEXT|1||0
+
 2|last_name|TEXT|1||0
 
 
 `sqlite> SELECT * FROM book LIMIT 20;`
 
 1|robert|sturm
+
 2|laura|replogle
 3|delmar|couch
+
 4|troy|enriquez
+
 5|leslie|mullis
+
 6|tom|hess
+
 7|steve|scott
+
 8|gloria|hampton
+
 9|barbara|walters
+
 10|johanna|weiland
 
 from here we can answer the 5th question "what is the real name of cloud" by doing a nice join
