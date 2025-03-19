@@ -110,7 +110,7 @@ next, let's do another bash loop with the memory addresses and see what we can e
 
 </details>
 
-now let's load up one up in `sqlite3` and see what we can see. i've chosen the `SharedCacheMap` file on whim, but my gut says that we can possibly get more info out of this file versus the others:
+now let's load up one up in `sqlite3` and see what we can see. i've chosen the `SharedCacheMap` file on whim, but my gut (and the file size) says that we can possibly get more info out of this type of file versus the others:
 
 <details>
   <summary>Click to reveal</summary>
