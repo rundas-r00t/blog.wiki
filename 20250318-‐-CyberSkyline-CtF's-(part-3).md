@@ -1,30 +1,36 @@
-from the last entry, we were able to answer 3 of the 6 questions for the "The Book" Forensics challenge using `strings` and `grep` . offline, i was able to get Volatility3 installed into a virtual environment, by creating a new environment variable that are stored in `.zshrc`, as well as using that variable to run a custom bash command `vol` so that i run the commands easily from the command-line without needing to fire up a `venv` . if you need instructions on how to do that, please look at the prior post  [found here](https://github.com/rundas-r00t/blog/wiki/20250317-%E2%80%90-CyberSkyline-CtF's-(part-2)).
+from the last entry, we were able to answer 3 of the 6 questions for the "The Book" Forensics challenge using `strings` and `grep` . offline, i was able to get Volatility3 installed into a virtual environment, by creating a new environment variable stored in `.zshrc`, as well as using that variable to run a custom bash command `vol` so that i can run the commands easily from the command-line without needing to fire up a `venv` . if you need instructions on how to do that, please look at the prior post  [found here](https://github.com/rundas-r00t/blog/wiki/20250317-%E2%80%90-CyberSkyline-CtF's-(part-2)).
 
 from the prior challenge, we've learned:
 
 <details>
   <summary>Click to reveal</summary>
 
-the OS (win_NT), the computer name (DESKTOP-OT97GG3), the attacker username (liber8hacker)
+the type of OS: win_NT, the computer name: DESKTOP-OT97GG3, and the attacker username: liber8hacker
 
 
 </details>
 
-the 3 remaining questions are: `what is the full filepath and file of the file in interest?` , `what is the real name of 'cloud'?` , and `what is the password of the currently logged-in user?`
+the 3 remaining questions are: 
 
-before we run Volatility, let's `mkdir` a folder and cd to it
+`what is the full filepath and file of the file in interest?` 
+
+`what is the real name of 'cloud'?` 
+
+`what is the password of the currently logged-in user?`
+
+before we run Volatility, let's `mkdir` a folder and cd to it:
 
 ` mkdir vol-files; cd vol-files `
 
-now that we have Volatility, let's try a handy-dandy bash loop that will give us a bunch of files of different plugins:
+now that we have a usable installation of Volatility, let's try a handy-dandy bash loop that will give us a bunch of files of different plugins:
 
  **[~/../memdump/vol-files]$**   `   for plugin in windows.netscan.NetScan windows.pstree.PsTree windows.pslist.PsList windows.cmdline.CmdLine windows.filescan.FileScan windows.dlllist.DllList; do vol -q -f ../memdump.mem $plugin > $plugin.dump.txt; done`
 
-this will take a few minutes to run, as the file is 1GB. if the file has hundreds of GB, it will take quite a long time to parse all the data. but, once complete, you should have files that look like this:
+this will take a few minutes to run, as the file is 1GB. if the file has hundreds of GB, it will take quite a long time to parse all the data. But, once complete, you should have files that look like this:
 
 ![image](https://github.com/user-attachments/assets/7257e207-8bb6-431a-89ea-8938e0b6a1c6)
 
-now back to grepping all the files. it is useful to know some basic info prior to doing this. for example, knowing an evil IP or and evil process name definitely helps to save time. since we have neither, let's start with `head` and  `tail` and see what we can see:
+now let's go back to grepping through all the files. it is useful to know some basic info prior to doing this. for example, knowing an evil IP or and evil processname definitely helps to save time. since we have neither, let's start with `head` and  `tail` and see what we can see:
 
 <details>
   <summary>Click to reveal</summary>
@@ -46,7 +52,7 @@ basically what we're seeing is all the commandline commands that started the run
 
 </details>
 
-we have quite a few hits in the AppData folder for the attacker account. a few stand-out files to me are `black_book.db` , `ntuser.dat.LOG2` , and `ntuser.dat.LOG1`
+we have quite a few hits in the AppData folder for the attacker account. a few stand-out files to me are `black_book.db` (the SQL database we were hoping to find), `ntuser.dat.LOG2` , and `ntuser.dat.LOG1`
 
 <details>
   <summary>Click to reveal</summary>
@@ -63,7 +69,7 @@ we have quite a few hits in the AppData folder for the attacker account. a few s
 </details>
 
 
-what i really want to do is to extract that `black_book.db` file. to do that, let's cat, grep and `sort -u` and make note of the memory addresses:
+what i really want to do is to extract that `black_book.db` file. to do that, let's `cat` , `grep` and `sort -u` and make note of the memory addresses:
 
 <details>
   <summary>Click to reveal</summary>
@@ -73,7 +79,7 @@ what i really want to do is to extract that `black_book.db` file. to do that, le
 
 ![image](https://github.com/user-attachments/assets/ca313cdb-164f-4ea9-a6f4-0881b887444a)
 
-**Note:** this is the answer to question 4, being sure to add the C: to the beginning of the file path to fulfill the "full filepath" requirement of the question.
+**Note:** this is the answer to question 4. Be sure to add `C:` to the beginning of the file path to fulfill the "full filepath" requirement of the question.
 
 
 </details>
@@ -168,19 +174,19 @@ aliases  book
 
 10|johanna|weiland
 
-from here we can answer the 5th question "what is the real name of cloud" by doing a nice join
+from here we can answer the 5th question "what is the real name of cloud?", by doing a nice join
 
 `SELECT book.id, book.first_name, book.last_name, aliases.alias FROM book LEFT JOIN aliases ON book.id = aliases.id; `
 
 ![image](https://github.com/user-attachments/assets/cdfd1521-7284-437c-8eb4-59de6688508a)
 
-random thought: this looks like it could be a list of customers, employees, or targets. it iwould be good to note this in a final report to a client.
+random thought: this looks like it could be a list of customers, employees, or targets. it would be good to note this in a final report to a client.
 
 </details>
 
 On to the last question.....
 
-one thing we didn't look at yet with our original bash loop is the hashes, since we're dealing with a `Windows_NT` system. let's do that now.
+one thing we didn't look at yet with our original vol bash loop is password hashes. let's do that now:
 
 <details>
   <summary>Click to reveal</summary>
@@ -211,7 +217,7 @@ as you can see, we need to clean up the file a bit in order to have hashcat proc
 
 </details>
 
-since we know this is a Windows_NT machine, it's likely that we're going to use the NT Hash mode `-m1000` so now, let's crack:
+since we know this is a Windows_NT machine, hashes come in the form of `user:lanmanhash:NThash`. therefore, it's likely that we're going to use hashcat's NT Hash mode `-m1000`. so now, let's crack:
 
 <details>
   <summary>Click to reveal</summary>
@@ -227,7 +233,7 @@ this throws a token-length exception error, and i'm not sure why. i poked around
 
 </details>
 
-..so on to John:
+since hashcat doesn't seem to like our file, let's try John:
 
 first, let's isolate the hash into it's own file:
 
@@ -254,4 +260,4 @@ and now let's `john` it:
 </details>
 
 
-and there we go! that's the answer to the last question worth 40 points. "The Book"? DONE!
+and there we go! that's the answer to the last question. "The Book"? DONE!
