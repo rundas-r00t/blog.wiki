@@ -44,11 +44,14 @@ now let's go back to grepping through all the files. it is useful to know some b
 
 </details>
 
-basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which is good news. let's look at some other files and see if we can find a SQL database somewhere. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file.
+basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which is good news. let's look at some other files and see if we can find a SQL database somewhere. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file. we want to use `cat`, `grep`, and the evil username to narrow down our results: 
 
 
 <details>
   <summary>Click to reveal</summary>
+
+`cat windows.filescan.FileScan.dump.txt | grep -i "liber8hacker"
+
 
 ![image](https://github.com/user-attachments/assets/61cd72fb-d856-4160-a4d9-a314451504c8)
 
@@ -56,7 +59,7 @@ basically what we're seeing is all the commandline commands that started the run
 
 </details>
 
-we have quite a few hits in the AppData folder for the attacker account. a few stand-out files to me are `black_book.db` (the SQL database we were hoping to find), `ntuser.dat.LOG2` , and `ntuser.dat.LOG1`
+we have quite a few hits in the AppData folder for the attacker account. a few stand-out files to me are `black_book.db` (the SQL database we were hoping to find), `ntuser.dat.LOG2` , and `ntuser.dat.LOG1`. let's add the `sort -u` to further narrow down the results.
 
 <details>
   <summary>Click to reveal</summary>
