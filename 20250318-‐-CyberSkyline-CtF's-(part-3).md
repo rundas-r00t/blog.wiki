@@ -34,7 +34,7 @@ now back to grepping all the files. it is useful to know some basic info prior t
 
 </details>
 
-basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which isn't much to go off of. let's look at some other files. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file. let's see if we can take what we know to learn some more.
+basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which is good news. let's look at some other files and see if we can find a SQL database somewhere. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file.
 
 
 <details>
