@@ -198,7 +198,7 @@ one thing we didn't look at yet with our original bash loop is the hashes, since
 
 </details>
 
-as you can see, we need to clean up the file a bit in order to have hashcat process it properly. since we only have one uer that we're interested in, we can clean this up fairly quickly using `grep` and `awk`
+as you can see, we need to clean up the file a bit in order to have hashcat process it properly. since we only have one user that we're interested in, we can clean this up fairly quickly using `grep` and `awk`
 
 `grep "liber" hashes.txt | awk '{print $1 ":" $3 ":" $4}' > crackthis.txt `
 
@@ -218,11 +218,14 @@ since we know this is a Windows_NT machine, it's likely that we're going to use 
 
 `hashcat -a0 -m1000 --user crackthis.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule`
 
-this throws a token-length exception error, and i'm not sure why. i poked around with a few different options and couldn't get around the token-length exception. ..so on to John:
+this throws a token-length exception error, and i'm not sure why. i poked around with a few different options and couldn't get around the token-length exception. 
 
 
 
 </details>
+
+..so on to John:
+
 first, let's isolate the hash into it's own file:
 
 `cat crackthis.txt | awk -F: '{print $3}' > 1crack.txt`
