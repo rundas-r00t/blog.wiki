@@ -20,7 +20,7 @@ now that we have Volatility, let's try a handy-dandy bash loop that will give us
 
  **[~/../memdump/vol-files]$**   `   for plugin in windows.netscan.NetScan windows.pstree.PsTree windows.pslist.PsList windows.cmdline.CmdLine windows.filescan.FileScan windows.dlllist.DllList; do vol -q -f ../memdump.mem $plugin > $plugin.dump.txt; done`
 
-this will take a few minutes to run, as the file is 1GB. if the file hundreds of GB, it will take quite a long time to parse all the data. but, once complete, you should have files that look like this:
+this will take a few minutes to run, as the file is 1GB. if the file has hundreds of GB, it will take quite a long time to parse all the data. but, once complete, you should have files that look like this:
 
 ![image](https://github.com/user-attachments/assets/7257e207-8bb6-431a-89ea-8938e0b6a1c6)
 
