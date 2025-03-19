@@ -249,13 +249,16 @@ since hashcat doesn't seem to like our file, let's try John. first, let's isolat
 
 and now let's `john` it:
 
+
+<details>
+  <summary>Click to reveal</summary>
+
+`john --format=NT --wordlist=/usr/share/wordlists/rockyou.txt 1crack.txt`
+
 ![image](https://github.com/user-attachments/assets/9081a8dd-617b-4211-83c8-d78c9aecbe53)
 
 
 
-
-<details>
-  <summary>Click to reveal</summary>
 
 `john --format=NT 1crack.txt --show   `
 
