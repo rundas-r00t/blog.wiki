@@ -44,7 +44,7 @@ now let's go back to grepping through all the files. it is useful to know some b
 
 </details>
 
-basically what we're seeing is all the commandline commands that started the running process on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which is good news. let's look at some other files and see if we can find a SQL database somewhere. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file. we want to use `cat`, `grep`, and the evil username to narrow down our results: 
+basically what we're seeing is all the commandline commands that started the running processes on the machine. the only thing that jumps out to me is `DB Browser for SQLite.exe` , which is good news. let's look at some other files and see if we can find a SQL database somewhere. we don't know which processes are evil just yet, so let's skip the DllList file and move on to the FileScan file. we want to use `cat`, `grep`, and the evil username to narrow down our results: 
 
 
 <details>
