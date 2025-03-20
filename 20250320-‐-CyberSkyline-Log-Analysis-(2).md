@@ -70,10 +70,49 @@ next we need to look for Status 200's. sounds simple enough. let's try to `grep`
 
 Nice again!
 
-
+the next question is basically the same; this time looking for Status 400:
 
 <details>
   <summary>Click to reveal</summary>
+
+we need to adjust the prior command a bit to ensure we're not looking at time zone information, namely the `-0400` as seen here:
+
+![image](https://github.com/user-attachments/assets/f73701db-1907-421b-8dcb-a57774f62e6f)
+
+in order to avoid this, we can use `awk` instead of `grep`. `grep` alone will include some Status 200s and Status 502s, etc. the status codes exist in the 9th column, so let's try:
+
+`awk '{print $9}' nginxaccess.log| grep "400" > 400s.txt; cat 400s.txt`
+
+![image](https://github.com/user-attachments/assets/b6051dc7-e925-48b7-8577-c4890737f239)
+
+and the total is:
+
+`wc -l 400s.txt`
+
+![image](https://github.com/user-attachments/assets/c742bbd3-80c5-4502-9e8d-3a012516cc36)
+
+unfortunately, because of how `awk` interprets "", we are missing some of the Status 400's. One example being the 5th line of the file:
+
+![image](https://github.com/user-attachments/assets/74e545f5-2e5e-4130-b64e-e7c5c2576afc)
+
+because it has `""`, from `awk`'s point of view, it should return `0` instead of `400`. so let's turn to ChatGPT and see if it can help.
+
+![image](https://github.com/user-attachments/assets/27401406-9593-4efe-891b-1df8a44d7e6e)
+
+this looks like what we need. let's try it.
+
+`awk -F'"' '{split($3, a, " "); if (a[1] == 400) print $0}' nginxaccess.log`
+
+![image](https://github.com/user-attachments/assets/bb1de7a3-c5f6-48e4-9b0b-25412f2998a7)
+
+well, it's not very clean, but upon visual inspection, it did grab the `"" 400`-type lines, so let's drop it in a file and do a line-count on it:
+
+`awk -F'"' '{split($3, a, " "); if (a[1] == 400) print $0}' nginxaccess.log > 400s.txt; wc -l 400s.txt`
+
+
+![image](https://github.com/user-attachments/assets/451ca5f1-e32b-479c-ab84-0268ce88b61c)
+
+there we go! finally! lol
 
 
 </details>
