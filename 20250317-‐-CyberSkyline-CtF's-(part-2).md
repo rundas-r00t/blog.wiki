@@ -1,3 +1,5 @@
+#Memory Analysis with `cat`, `grep`, and `strings`
+
 https://rumble.com/v6qqh7e-rundas-gets-r00t-lets-practice-some-ctfs.html ~00:20:52 timestamp
 
 
