@@ -112,71 +112,150 @@ well, it's not very clean, but upon visual inspection, it did grab the `"" 400`-
 
 ![image](https://github.com/user-attachments/assets/451ca5f1-e32b-479c-ab84-0268ce88b61c)
 
-there we go! finally! lol
+
+</details>
+
+there we go! we finally got it!
+
+the next question is "What IP address rang at the doorbell?". i have no idea what this means, but thankfully we have the power of `grep`!
+
+
+<details>
+  <summary>Click to reveal</summary>
+
+`grep -i "door" nginxaccess.log`
+
+![image](https://github.com/user-attachments/assets/d2b29f66-9db8-40ed-821d-037b6e228fb9)
+
+nothing. ok let's try `bell`.
+
+`grep -i "bell" nginxaccess.log`
+
+![image](https://github.com/user-attachments/assets/e1b31564-c378-4f01-8356-8c6414ee3057)
 
 
 </details>
 
+ok! we got it! awesome!
+
+let's continue our awesome grepping skills to try to answer the next question:
+
+<details>
+  <summary>Click to reveal</summary>
+
+`grep -i "googlebot" nginxaccess.logs`
+
+![image](https://github.com/user-attachments/assets/59f2d369-1747-424b-bd82-7431fe0d9caa)
+
+</details>
+
+Nice!
+
+for this next question, i must admit i am not familiar with the "shellshock" vulnerability, but i'm guessing it's similar to payload like `nc -l 8080 -e /bin/sh`, so let's look for `/bin` and see what we can see:
 
 
+<details>
+  <summary>Click to reveal</summary>
+
+`cat nginxaccess.log | grep -i "bin"`
+
+![image](https://github.com/user-attachments/assets/202954a7-7ec6-4cf1-a965-16334e02831f)
+
+
+ok looks like we found something!
+
+let's refine it to `cat nginxaccess.log | grep -i "bin/bash" 
+
+![image](https://github.com/user-attachments/assets/64677689-0f1a-40a5-ba82-0e603400e96c)
+
+and then let's drop this into a file and `awk` the first column to see how many IP addresses we have that are sending this payload.
+
+`cat nginxaccess.log | grep -i "bin/bash" | awk '{print $1}' | sort -u > evilIP.txt; cat evilIP.txt`
+
+![image](https://github.com/user-attachments/assets/a6704ea7-946e-4496-a4a8-74b4290b37db)
+
+</details>
+
+perfect! exactly what we were hoping to see.
+
+the next question asks about firefox, so let's grep again and see what we get
+
+<details>
+  <summary>Click to reveal</summary>
+
+`grep -i "firefox" nginxaccess.log`
+
+![image](https://github.com/user-attachments/assets/4cf420c7-8da2-4835-b3fd-bcc93e311ddb)
+
+</details>
+
+We have quite a few options to choose from. so let's `awk` again and see if we can isolate that column:
+
+<details>
+  <summary>Click to reveal</summary>
+
+`grep -i "firefox" nginxaccess.log | awk '{print $18,$19,$20,$21}'`
+
+![image](https://github.com/user-attachments/assets/aed24b1a-614a-4061-95d1-cf14ed460c51)
+
+again, it's messy but now we can easily see that v31.0 appears most often
+
+</details>
+
+
+net questions asks for the most common HTTP method. assuming "HTTP method" is equivalent to "HTTP request type", we're looking for `GET`, `POST`, etc.
+so now, (you guessed it!) let's `grep`:
 
 
 <details>
   <summary>Click to reveal</summary>
 
 
+this time, let's use a bash loop and just drop each request type into it's own file so we can easily count each type.
+
+`for type in GET POST HEAD PUT DELETE OPTIONS CONNECT TRACE; do grep "$type" nginxaccess.log > "req${type}.txt"; done`
+
+![image](https://github.com/user-attachments/assets/58c26cdc-fd87-4411-88dd-6910651e4717)
+
+![image](https://github.com/user-attachments/assets/a2f4efb9-1ed4-4b64-aa55-7ad9492ccac7)
+
+now we can `wc -l` each file to see which has the most requests (with a bash loop of course):
+
+`for file in reqCONNECT.txt reqDELETE.txt reqGET.txt reqHEAD.txt reqOPTIONS.txt reqPOST.txt reqPUT.txt reqTRACE.txt; do wc -l $file; done`
+
+
+![image](https://github.com/user-attachments/assets/bbb5dcd7-a21f-4921-87f4-43f77f319937)
+
+so now we can easily see which type of request occurs the most, and which is in 2nd place, answering quetions 8 and 9.
+
+
+
 </details>
 
 
 
-
+and finally, for the last request, we're just going to `grep` the syntax of characters in the question, being sure to double-backslash b/c `\` is a shell meta character that needs to be escaped:
 
 <details>
   <summary>Click to reveal</summary>
 
+** NOTE: ** up until this point, we have been using "" with grep to find specific strings. best practice is to use single quotes ' '. Use double quotes (") when you want Bash to evaluate variables. Use single quotes (') when you want exact text, no variable substitution.
 
-</details>
+keep this in mind if you get no results for a phrase that you know exists; like this:
 
+![image](https://github.com/user-attachments/assets/07a1c5f8-6ccd-4d7d-83a5-adec069378de)
 
+we get no results even though the question tells us that the string exists. so let's try again with single quotes:
 
+`grep '\\x04\\x01\\x00P\\xC6\\xCE\\x0Eu0\\x00' nginxaccess.log`
 
+there we go. now since it's asking for a total count again, let's drop it into a file and count the lines:
 
-<details>
-  <summary>Click to reveal</summary>
+`grep '\\x04\\x01\\x00P\\xC6\\xCE\\x0Eu0\\x00' nginxaccess.log > oddrequests.txt; wc -l oddrequests.txt`
 
-
-</details>
-
-
-
-
-
-<details>
-  <summary>Click to reveal</summary>
+![image](https://github.com/user-attachments/assets/6890c48b-9e4a-459d-8c1a-d6cd83390046)
 
 
 </details>
 
-
-
-
-
-<details>
-  <summary>Click to reveal</summary>
-
-
-</details>
-
-
-
-
-
-<details>
-  <summary>Click to reveal</summary>
-
-
-</details>
-
-
-
-
+And there we have it. NginX logs? DONE
