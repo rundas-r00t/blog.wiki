@@ -48,7 +48,7 @@ luckily, it looks like we can atleast answer the first question by just `cat`'in
 in these first few lines, we see the answer to the first couple of questions, actually. question 1 is column 4, the name of the server. 
 question 2 is the IP address associated with the first failed password attempt we see in the log. question 3 is the 2nd run of failed password attempts, but with a new IP address. likewise for question 4. 
 
-we can easily see these iterations by first `awk`ing columns 6 through 14 into it's own file (stripping the timestamps) and then grepping for `Failed password` and piping to `sort -u` to get a unique list
+we can easily see these iterations by first `awk`'ing columns 6 through 14 into it's own file (stripping the timestamps) and then grepping for `"Failed password"` and piping to `sort -u` to get a unique list
 
 <details>
   <summary>Click to reveal</summary>
