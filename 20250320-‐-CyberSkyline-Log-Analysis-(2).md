@@ -250,6 +250,8 @@ we get no results even though the question tells us that the string exists. so l
 
 `grep '\\x04\\x01\\x00P\\xC6\\xCE\\x0Eu0\\x00' nginxaccess.log`
 
+![image](https://github.com/user-attachments/assets/51a0f5a7-333e-4e87-be20-6b178a88f1e4)
+
 there we go. now since it's asking for a total count again, let's drop it into a file and count the lines:
 
 `grep '\\x04\\x01\\x00P\\xC6\\xCE\\x0Eu0\\x00' nginxaccess.log > oddrequests.txt; wc -l oddrequests.txt`
