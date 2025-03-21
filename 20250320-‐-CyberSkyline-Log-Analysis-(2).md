@@ -18,7 +18,8 @@ first, let's download the given file and do some prelim investigation:
 
 <details>
   <summary>Click to reveal</summary>
-** NOTE:** i renamed the file to `nginxaccess.log` so that it's more specific so i don't accidentally use a different file in the `log-analysis` folder.
+
+**NOTE:** i renamed the file to `nginxaccess.log` so that it's more specific so i don't accidentally use a different file in the `log-analysis` folder.
 
 
 `head nginxaccess.log`
