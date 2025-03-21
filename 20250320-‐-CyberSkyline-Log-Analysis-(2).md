@@ -165,7 +165,7 @@ for this next question, i must admit i am not familiar with the "shellshock" vul
 
 ok looks like we found something!
 
-let's refine it to `cat nginxaccess.log | grep -i "bin/bash" 
+let's refine it to `cat nginxaccess.log | grep -i "bin/bash" `
 
 ![image](https://github.com/user-attachments/assets/64677689-0f1a-40a5-ba82-0e603400e96c)
 
