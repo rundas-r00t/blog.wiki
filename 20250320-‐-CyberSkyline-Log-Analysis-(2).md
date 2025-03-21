@@ -152,7 +152,7 @@ let's continue our awesome grepping skills to try to answer the next question:
 
 Nice!
 
-for this next question, i must admit i am not familiar with the "shellshock" vulnerability, but i'm guessing it's similar to payload like `nc -l 8080 -e /bin/sh`, so let's look for `/bin` and see what we can see:
+for this next question, i must admit i am not familiar with the "shellshock" vulnerability, but i'm guessing it's a similar payload to `nc -l 8080 -e /bin/sh`, so let's look for `/bin` and see what we can see:
 
 
 <details>
