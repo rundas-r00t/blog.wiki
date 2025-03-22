@@ -13,13 +13,20 @@ we are given a `squid_access.log` squid proxy log file and are asked the followi
 
 just for my own sanity, and to easily answer some of the date/time related questions, let's convert all the timestamps from Epoch time to regular timestamps:
 
+<details>
+  <summary>Click to reveal</summary>
+
 `awk '{ cmd="date -d @"$1" \"+%Y-%m-%d %H:%M:%S\""; cmd | getline date; close(cmd); print date, $0 }' squid_access.log > new.log`
 
 `head new.log`
 
 ![image](https://github.com/user-attachments/assets/04f1abd2-45ff-4f32-8ca3-75f9c5bb64e4)
 
-looks pretty good. now we can easily answer Question 1. On to Question 2. in order to answer this one, we need to understand the structure of squid logs. squid logs don't have column headers, but if they did, they would look like this:
+looks pretty good. now we can easily answer Question 1. 
+
+</details>
+
+On to Question 2. in order to answer this one, we need to understand the structure of squid logs. squid logs don't have column headers, but if they did, they would look like this:
 
 <html><body>
 <!--StartFragment-->
