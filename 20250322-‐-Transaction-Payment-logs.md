@@ -103,6 +103,7 @@ with ChatGPT's help on how to delimit the file, i was able to produce a one-line
 
 <details>
   <summary>Click to reveal</summary>
+
 `grep -oP '<ebl:StateOrProvince>\K[^<]+' payments.log > states.txt`
 
 </details>
