@@ -204,7 +204,7 @@ again, it's messy but now we can easily see that v31.0 appears most often
 </details>
 
 
-the next question asks for the most common HTTP method. assuming "HTTP method" is equivalent to "HTTP request type", we're looking for `GET`, `POST`, etc.
+the next question asks for the most common HTTP method, aka "HTTP request type". ok so we're looking for `GET`, `POST`, etc.
 so now, (you guessed it!) let's `grep`:
 
 
