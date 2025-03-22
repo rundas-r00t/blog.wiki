@@ -138,9 +138,3 @@ On to the last question. we already have the answer on our screen, we just need 
 </details>
 
 And there we have it! Squid Logs? DONE!
-<details>
-  <summary>Click to reveal</summary>
-
-
-</details>
-
