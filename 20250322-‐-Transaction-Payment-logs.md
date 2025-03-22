@@ -54,7 +54,7 @@ if you don't care about writing to a file, you can do `grep -c` to just count th
 </details>
 
 
-for the next question, we need to isolate the amounts of the transactions , paired with the transaction Id's, and `sort` to find the largest amount. with the format that this log-file is in, it doesn't look like we'll be able to easily `awk`. but to start, we do see that there is a `currencyID="USD"\>932.56\<` phrasing, so maybe if we grep on "ID", we can pick out some transaction ID's and amounts.
+for the next question, we need to isolate the amounts of the transactions , paired with the transaction Id's, and `sort -nr` to find the largest amount. with the format that this log-file is in, it doesn't look like we'll be able to easily `awk`. but to start, we do see that there is a `currencyID="USD"\>932.56\<` phrasing, so maybe if we grep on "ID", we can pick out some transaction ID's and amounts.
 
 let's do it.
 
