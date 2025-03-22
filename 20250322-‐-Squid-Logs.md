@@ -40,51 +40,104 @@ Timestamp	Response_Time_ms	Client_IP	Result_Code	Size_Bytes	HTTP_Method	URL	User
 </html>
 
 
+with each column being space delimited. again, that's:
+
+**`Timestamp Response_Time_ms Client_IP Result-Code Size_Bytes HTTP_Method URL User_Ident Hierarchy_Status Content_Type`**
+
+10 columns total.
 
 
+To answer Question 2, we need to isolate column 2 in the original log file (the one that's properly space-delimited) using `awk`, and then `sort -n` to "sort by **n**umber smallest to largest". 
+
+<details>
+  <summary>Click to reveal</summary>
+
+`awk '{print $2}' squid_access.log | sort -n | head -1`
+
+![image](https://github.com/user-attachments/assets/5ff73df3-7f6a-4a73-85a0-b9a1ee09935a)
+
+
+
+</details>
+
+to get the next question, we do a similar statement, but use `sort -nr` instead ("sort by **n**umber smallest to largest, but in **r**everese)
 
 
 <details>
   <summary>Click to reveal</summary>
 
+`awk '{print $2}' squid_access.log | sort -nr | head -1`
+
+![image](https://github.com/user-attachments/assets/188807f0-cee6-401f-b33e-65da8dfedd7b)
+
 </details>
+
+
+for this next question, we're going to `awk` again, `sort -u` to grab unique IP addresses, and then `wc -l` to grab a total number of unique IPs:
+
+<details>
+  <summary>Click to reveal</summary>
+
+
+`awk '{print $3}' squid_access.log | sort -u > IPs.txt;  wc -l IPs.txt`  (remember, column 3 is the Client_IP column)
+
+![image](https://github.com/user-attachments/assets/8f448707-626f-4f33-8828-4a00a8c2fd4a)
+
+</details>
+
+Easy enough. For the Question 5, let's continue `awk`ing, this time isolating column 6 (HTTP_method), and then grepping with `wc -l` to find the specifics:
 
 
 <details>
   <summary>Click to reveal</summary>
 
 
+`awk '{print $6}' squid_access.log > requests.log`
+
+`cat requests.log| grep 'GET' | wc -l `
+
+![image](https://github.com/user-attachments/assets/499e8cb8-15cf-4f3a-b3c4-dbb1393cbd40)
+
+and again but for POST for Question 6:
+
+`cat requests.log| grep 'POST' | wc -l`
+
+![image](https://github.com/user-attachments/assets/ea7cbf9b-bf44-4c8c-880e-a87f03e39434)
+
+
 </details>
 
+for Question 7, i honestly have no idea how to find this, so let's just `grep` for it and see if we get lucky:
 
 <details>
   <summary>Click to reveal</summary>
 
 
+`grep '192.168.0.224' squid_access.log  `
+
+![image](https://github.com/user-attachments/assets/904a3a53-28e4-49b8-852f-97cb87f18142)
+
+we can clearly see in the URL that this is a `symantec` domain and with a keen eye, we can see `norton` in the URL. 
+
+**NOTE:** if you get a question similar to this in the future, always do <company> <software>, similar to how you'd do <make> <model> for a car. 
+
 </details>
+
+Making good progress. `awk` and `grep` are our friends when parsing through squid logs, for sure!
+
+On to the last question. we already have the answer on our screen, we just need a keep eye. updates are files that get unpacked and installed. so using the above command again, but adding `zip`, we can further isolate and be sure to copy/paste the proper information:
 
 
 <details>
   <summary>Click to reveal</summary>
 
+`grep '192.168.0.224' squid_access.log  | grep 'zip'`
+
+![image](https://github.com/user-attachments/assets/544e5857-2583-410f-8974-8d2e30ee5fd0)
 
 </details>
 
-
-<details>
-  <summary>Click to reveal</summary>
-
-
-</details>
-
-
-<details>
-  <summary>Click to reveal</summary>
-
-
-</details>
-
-
+And there we have it! Squid Logs? DONE!
 <details>
   <summary>Click to reveal</summary>
 
