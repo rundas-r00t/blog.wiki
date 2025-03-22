@@ -19,9 +19,6 @@ just for my own sanity, and to easily answer some of the date/time related quest
 
 ![image](https://github.com/user-attachments/assets/04f1abd2-45ff-4f32-8ca3-75f9c5bb64e4)
 
-<details>
-  <summary>Click to reveal</summary>
-
 looks pretty good. now we can easily answer Question 1. On to Question 2. in order to answer this one, we need to understand the structure of squid logs. squid logs don't have column headers, but if they did, they would look like this:
 
 <html><body>
@@ -34,6 +31,13 @@ Timestamp | Response_Time_ms | Client_IP | Result_Code | Size_Bytes | HTTP_Metho
 </body>
 </html>
 
+
+
+
+
+
+<details>
+  <summary>Click to reveal</summary>
 
 </details>
 
