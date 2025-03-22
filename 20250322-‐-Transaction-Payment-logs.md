@@ -96,16 +96,21 @@ we're getting close. we have the transaction ID's and the order amounts extracte
 
 alright Alright AlRiGhT!! now on to question 3
 
-<details>
-  <summary>Click to reveal</summary>
+
 
 
 with ChatGPT's help on how to delimit the file, i was able to produce a one-liner to isolate the State field for each line:
 
+<details>
+  <summary>Click to reveal</summary>
 `grep -oP '<ebl:StateOrProvince>\K[^<]+' payments.log > states.txt`
+
+</details>
 
 now that we have the full transaction list, with only the state abbreviation, we can do a bash loop to iterate through all the states, `wc -l`'ing and seeing the total transaction counts of each state:
 
+<details>
+  <summary>Click to reveal</summary>
 
 `for state in AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY; do echo -n "$state: "; grep "$state" states.txt | wc -l; done > TcountStates.txt; cat TcountStates.txt`
 
@@ -113,10 +118,11 @@ now that we have the full transaction list, with only the state abbreviation, we
 
 ![image](https://github.com/user-attachments/assets/22c2aac4-eef6-470a-8357-b5841087a702)
 
+</details>
 
 now we can easily scan through the output and see which state has the highest number, answering the last question.
 
-</details>
+
 
 
 Payment logs are messy, but we got through it!!
