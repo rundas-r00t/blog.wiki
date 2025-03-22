@@ -90,15 +90,84 @@ for the next question, let's finally utilize `sqlite3` and start poking around s
 
 
 
+`sqlite3 browser.sqlite`
+
+sqlite> `.tables`
+
+sqlite> `select * from moz_inputhistory;`
+
+sqlite> `select * from moz_historyvisits;`
+
+![image](https://github.com/user-attachments/assets/8fa67139-436f-4b4a-88c6-0958270c468d)
+
+not exactly sure what i'm looking at here... let's amke this a little more legible:
+
+sqlite> `.headers ON`
+
+sqlite> `.mode column`
+
+
+sqlite> `select * from moz_historyvisits;`
+
+
+![image](https://github.com/user-attachments/assets/1009399c-6173-4cb8-a8a7-c96100635077)
+
+
+that looks better. now we can see that the long string of numbers in indeed [Epoch Time](https://medium.com/@kavindaperera25/what-is-the-epoch-time-f46c94e7a6e7). we also see headings for `place_id`. With ChatGPT's help, let's try a JOIN and see if we can match the `place_id` with a URL, say `craigslist.org`:
+
+![image](https://github.com/user-attachments/assets/c778c562-3baf-40c0-af39-13fc4149460d)
+
+sqlite> `SELECT moz_places.url, datetime(moz_historyvisits.visit_date / 1000000, 'unixepoch') AS visit_time FROM moz_places JOIN moz_historyvisits ON moz_places.id = moz_historyvisits.place_id WHERE moz_places.url LIKE '%craigslist.org%' ORDER BY visit_time DESC LIMIT 10; `
+
+
+what exactly is this command doing? we are selecting columns `moz_places.url` and `moz_hostiryvisits.visit_date`, while also converting Epoch time to a typical date stamp and renaming the `visit_date` column to `visit_time`. then we're cross-referencing table `moz_historyvisits` with `moz_places` where the id matches, and where the URL is similar to `craigslist.org`, and let's order it newest first. results should look like:
+
+![image](https://github.com/user-attachments/assets/2116d686-8b39-453e-9000-7086494f767a)
+
+
+sweet! we now know when the user visited some variation of `craigslist.org`. unfortunately, this doesn't really help us answer Question 6. but it is nice to see that we're able to navigate some tables and get the output we need. Since i'm not sure at all how to answer Question 6, i utilized ChatGPT with quite a few prompts to eventually produce a [script that would dump all the information from all the tables to the screen](https://github.com/rundas-r00t/CtfStuff). 
+
+`sqlite3 browser.sqlite < megadump.sql`
+
+![image](https://github.com/user-attachments/assets/37eb4830-0f0e-456c-8878-e2eb9e7afd15)
+
+scrolling further down the results, we see our Epoch Time again:
+
+![image](https://github.com/user-attachments/assets/8779fdb1-1673-4c00-a297-73001a585dc5)
+
+in a real-life scenario, i would look for transaction URL's similar to this:
+
+`sqlite3 browser.sqlite < megadump.sql | grep '/tx/'`
+
+![image](https://github.com/user-attachments/assets/3b020bf0-dbe3-4678-924e-3665936950f1)
+
+Unfortunately, the transaction doesn't actually exist:
+
+![image](https://github.com/user-attachments/assets/d31c183a-869e-4bff-bc4e-4c7b681c4ded)
+
+
+
+Feeling pretty stuck on this, i had to turn to the guide, which references a really awesome website https://inloop.github.io/sqlite-viewer/ .
+
+![image](https://github.com/user-attachments/assets/45344ebb-a365-4960-a7ed-c8e5000563a4)
+
+
+let's upload our database to it and see if we can finally answer Question 6.
+
 <details>
   <summary>Click to reveal</summary>
 
+![image](https://github.com/user-attachments/assets/a5d6c832-2d6a-4901-86a9-01e89fd45ce1)
+
+checking each table in the dropdown menu produces familiar data:
+
+![image](https://github.com/user-attachments/assets/36b3c505-d0e9-493e-bc7c-acfc03969327)
+
+
+again, i'm not seeing anything new, so back to the guide, which just so happens to reference the URL that we tried earlier which we thought was invalid. 
 
 
 </details>
-
-
-
 
 
 <details>
