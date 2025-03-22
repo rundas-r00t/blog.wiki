@@ -30,9 +30,10 @@ On to Question 2. in order to answer this one, we need to understand the structu
 
 <html><body>
 <!--StartFragment-->
-Timestamp | Response_Time_ms | Client_IP | Result_Code | Size_Bytes | HTTP_Method | URL | User_Ident | Hierarchy_Status | Content_Type
--- | -- | -- | -- | -- | -- | -- | -- | -- | --
 
+Timestamp	Response_Time_ms	Client_IP	Result_Code	Size_Bytes	HTTP_Method	URL	User_Ident	Hierarchy_Status	Content_Type
+
+1619654401.123	456	192.168.1.100	TCP_MISS/200	512	GET	http://example.com/index.html	-	HIER_DIRECT/93.184.216.34	text/html
 
 </tbody><!--EndFragment-->
 </body>
