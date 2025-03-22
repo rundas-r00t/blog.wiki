@@ -2,7 +2,7 @@
 
 
 
-XSS WAF bypasses
+# XSS WAF bypasses
 
 
 
