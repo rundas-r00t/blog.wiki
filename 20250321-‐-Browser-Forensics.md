@@ -1,4 +1,4 @@
-# Firefox Browser Forensics
+# Firefox Browser Forensics with SQLite
 
 given a `browser.sqlite` file, answer the following questions:
 
@@ -164,21 +164,52 @@ checking each table in the dropdown menu produces familiar data:
 ![image](https://github.com/user-attachments/assets/36b3c505-d0e9-493e-bc7c-acfc03969327)
 
 
-again, i'm not seeing anything new, so back to the guide, which just so happens to reference the URL that we tried earlier which we thought was invalid. 
+again, i'm not seeing anything new, so back to the guide, which just so happens to reference the URL that we tried earlier which we thought was invalid. i guess i made a typo or didn't clean it up properly to trying it. but i tried all 3 URLs that show up using this command:
 
 
-</details>
+`sqlite3 browser.sqlite < megadump.sql | grep '/tx/'   `
 
+![image](https://github.com/user-attachments/assets/a9be4a56-4066-45fa-91e6-df0d854735f4)
+
+using notepad to clean them up b/c i'm slightly irked by this whole thing now lol:
+
+![image](https://github.com/user-attachments/assets/2b6c1aa6-696a-4e24-b46c-803e4f87b3bc)
+
+and loading anyone of these into a web browser produces a page like this:
 
 <details>
   <summary>Click to reveal</summary>
 
 
+![image](https://github.com/user-attachments/assets/a2afd8c3-fa45-4341-98e2-2222541655d3)
+
+</details>
+
+so basically on this screen we see "2 inputs". scrolling down, we see that this matches to the "From" category:
+
+![image](https://github.com/user-attachments/assets/e464024e-64db-4e44-a64e-41e1f0f9dc69)
+
+adding these numbers up produces the correct answer.
 
 </details>
 
 
+phew! man Question 6 was a wild ride! but now that we got through it, Question 7 will be a breeze!
 
+all we need to do is look at the "To:" column and copy/paste the correct address into the answer field.
+
+<details>
+  <summary>Click to reveal</summary>
+
+
+![image](https://github.com/user-attachments/assets/15cb02c8-fc4e-4cfb-b971-34843af7a654)
+
+
+
+</details>
+
+
+SQLite Forensics? Done!
 
 
 <details>
