@@ -86,7 +86,7 @@ keeping this trend going, let's answer the next question by `grep 'transaction'`
 
 Nice.
 
-
+for the next question, let's finally utilize `sqlite3` and start poking around some tables.
 
 
 
