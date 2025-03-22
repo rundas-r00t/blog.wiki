@@ -70,16 +70,21 @@ looking further through our current results, we see some hits for `mail.google.c
 
 </details>
 
+ok looks good.
 
-
-
+keeping this trend going, let's answer the next question by `grep 'transaction'`:
 
 <details>
   <summary>Click to reveal</summary>
 
+`strings browser.sqlite|grep 'transactions'`
+
+![image](https://github.com/user-attachments/assets/3b2e49f1-628c-475b-b7b2-65ef55b07e20)
 
 
 </details>
+
+Nice.
 
 
 
