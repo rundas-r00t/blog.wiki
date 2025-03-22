@@ -60,7 +60,7 @@ To answer Question 2, we need to isolate column 2 in the original log file (the 
 
 </details>
 
-to get the next question, we do a similar statement, but use `sort -nr` instead ("sort by **n**umber smallest to largest, but in **r**everese)
+to get the next question, we do a similar statement, but use `sort -nr` instead ("sort by **n**umber smallest to largest, but in **r**everse)
 
 
 <details>
