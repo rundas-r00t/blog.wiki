@@ -1,4 +1,4 @@
-# Squid Log Forensics
+# Squid Log Forensics with `awk`, `grep`, and `sort`
 
 we are given a `squid_access.log` squid proxy log file and are asked the following questions:
 
