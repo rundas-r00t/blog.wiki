@@ -119,7 +119,7 @@ for Question 7, i honestly have no idea how to find this, so let's just `grep` f
 
 we can clearly see in the URL that this is a `symantec` domain and with a keen eye, we can see `norton` in the URL. 
 
-**NOTE:** if you get a question similar to this in the future, always do <company> <software>, similar to how you'd do <make> <model> for a car. 
+**NOTE:** if you get a question similar to this in the future, always do \<company\> \<software\>, similar to how you'd do \<make\> \<model\> for a car. 
 
 </details>
 
