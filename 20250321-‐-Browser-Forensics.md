@@ -211,36 +211,3 @@ all we need to do is look at the "To:" column and copy/paste the correct address
 
 SQLite Forensics? Done!
 
-
-<details>
-  <summary>Click to reveal</summary>
-
-
-
-</details>
-
-
-
-
-
-<details>
-  <summary>Click to reveal</summary>
-
-
-
-</details>
-
-
-
-
-
-<details>
-  <summary>Click to reveal</summary>
-
-
-
-</details>
-
-
-
-
