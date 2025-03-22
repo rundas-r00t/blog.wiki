@@ -125,7 +125,7 @@ we can clearly see in the URL that this is a `symantec` domain and with a keen e
 
 Making good progress. `awk` and `grep` are our friends when parsing through squid logs, for sure!
 
-On to the last question. we already have the answer on our screen, we just need a keep eye. updates are files that get unpacked and installed. so using the above command again, but adding `zip`, we can further isolate and be sure to copy/paste the proper information:
+On to the last question. we already have the answer on our screen, we just need a keen eye once more. updates are files that get unpacked and installed. so using the above command again, but adding `zip`, we can further isolate and be sure to copy/paste the proper information:
 
 
 <details>
