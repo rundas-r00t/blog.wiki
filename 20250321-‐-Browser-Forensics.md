@@ -88,7 +88,8 @@ Nice.
 
 for the next question, let's finally utilize `sqlite3` and start poking around some tables.
 
-
+<details>
+  <summary>Click to reveal</summary>
 
 `sqlite3 browser.sqlite`
 
@@ -154,8 +155,7 @@ Feeling pretty stuck on this, i had to turn to the guide, which references a rea
 
 let's upload our database to it and see if we can finally answer Question 6.
 
-<details>
-  <summary>Click to reveal</summary>
+
 
 ![image](https://github.com/user-attachments/assets/a5d6c832-2d6a-4901-86a9-01e89fd45ce1)
 
