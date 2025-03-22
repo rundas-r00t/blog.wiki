@@ -10,7 +10,7 @@ we are give a file `payments.log` and asked these questions three:
 
 <details>
   <summary>Spoiler</summary>
-**NOTE:** per the walkthrough, there is a way to parse the XML in the log file and convert it to a CSV for use with Excel & filters, etc. I did not do this. i don't know which method is inherently "better" or "more correct". overall this challenge took me a couple hours to complete. if i had to do it again without researching the commands, i'm sure my method would be very fast. but if time is essensial, it may very well be faster to try to convert the data to csv.
+**NOTE:** per the walkthrough, there is a way to parse the XML inside the log file and convert it to a CSV for use with Excel & filters, etc. I did not do this. i don't know which method is inherently "better" or "more correct". overall this challenge took me a couple hours to complete. if i had to do it again without researching the commands, i'm sure my method would be very fast. but if time is essential, it may very well be faster to try to convert the data to csv.
 </details>
 
 
@@ -73,7 +73,7 @@ we have a lot of output here!, but thankfully towards the bottom, we can see a f
 
 `TransactionID`
 
-using ChatGPT for a decent 20 minutes, i was able to iterate through some commands & bad results to finally produce a handy one-liner that will output transaction ID's and amounts to a separate file for further parsing:
+using ChatGPT for a decent 30 minutes, i was able to iterate through some commands & bad results to finally produce a handy one-liner that will output transaction ID's and amounts to a separate file for further parsing:
 
 `grep -oP '<ebl:OrderTotal[^<]+</ebl:OrderTotal>|<TransactionID>[^<]+</TransactionID>' payments.log | paste -d' ' - - > orders.txt `
 
