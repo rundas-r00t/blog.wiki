@@ -90,24 +90,11 @@ we're getting close. we have the transaction ID's and the order amounts extracte
 
 `awk -F'[><]' '{print $3,$7}' orders.txt | sort -nr > 2goOrders.txt; head 2goOrders.txt`
 
-![image](https://github.com/user-attachments/assets/3fa93301-6c7d-4ee0-a4a3-c7c78190c182)
+![image](https://github.com/user-attachments/assets/09f5abb2-fea0-409c-92ed-0b2a9ca79d27)
 
 </details>
 
-alright! we're almost there! now we just need to `sort -nr` to bring the largest dollar amount to the top of the list:
-
-<details>
-  <summary>Click to reveal</summary>
-
-`cat 2goOrders.txt| sort -nr | head`
-
-![image](https://github.com/user-attachments/assets/9a4df220-10f2-4ad6-b595-b65c4e03bcd4)
-
-
-</details>
-
-
-Alright!! now on to question 3
+alright Alright AlRiGhT!! now on to question 3
 
 <details>
   <summary>Click to reveal</summary>
