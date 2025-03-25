@@ -295,3 +295,28 @@ we've confirmed that 10.3.0.6 has a log-in and no other activity
 </details>
 
 VSFTPD Logs? DONE!
+
+
+
+**BONUS** awk to get just the IP address and drop it into a file:
+
+
+<details>
+  <summary>SPOILER</summary>
+
+`cat vsftpd.log | grep '"10.3.0.6"' | awk '{print $12}' > suspiciousIP.txt; cat suspiciousIP.txt`
+
+
+![image](https://github.com/user-attachments/assets/f0fa907a-995e-425f-b76d-b288f75511a2)
+
+![image](https://github.com/user-attachments/assets/a78c2116-7c4c-4241-8467-d3b03094d98d)
+
+
+to get rid of the quotes, simply do this `awk` command:
+
+`awk -F'"' '{print $2}' suspiciousIP.txt > susnoquotes.txt; cat susnoquotes.txt`
+
+
+![image](https://github.com/user-attachments/assets/67499de9-57df-4dca-986f-5d8dc4ff6b59)
+
+</details>
