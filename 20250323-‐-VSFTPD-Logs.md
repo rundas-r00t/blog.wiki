@@ -168,7 +168,9 @@ now let's drop it into a file:
 
 </details>
 
-so now we can easily answer Question 4. Question 5 asks to find another user in the log. in the video, i originally just tried grepping the file to see if we could see any other users in the `/home/user/` file directory list on column 13. this is very messy and you'll be scrolling for days.. so let's go back to the original file and see if we can `awk` and `sort -u` on column 8, which has syntax of `[username]` :
+so now we can easily answer Question 4. 
+
+Question 5 asks to find another user in the log. in the video, i originally just tried grepping the file to see if we could see any other users in the `/home/user/` file directory list on column 13. this is very messy and you'll be scrolling for days.. so let's go back to the original file and see if we can `awk` and `sort -u` on column 8, which has syntax of `[username]` :
 
 
 <details>
