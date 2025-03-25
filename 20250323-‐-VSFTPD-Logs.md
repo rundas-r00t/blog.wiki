@@ -273,7 +273,7 @@ again, very similar set of commands here as with Q7 and Q8.
 
 Question 10: identify the suspicious IP address.
 
-back to the original file, let's just `grep -i 'login'` (or grep 'LOGIN') and see what we get.
+back to the original file, let's just `grep -i 'login'` (or `grep 'LOGIN'`) and see what we get.
 
 <details>
   <summary>SPOILER</summary>
