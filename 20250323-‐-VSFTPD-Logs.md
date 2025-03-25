@@ -226,7 +226,7 @@ yoooo this is awesome! `awk` can sum! lets do it:
 
 `awk '{sum+=$1} END {print sum}' uploadedbytesbyjimmy.txt`  
 
-let's break down this command: take the variable `sum`. let `sum` = 0, then add it to the first value in column 1 (sum = sum + [1st value]). then, sum = sum + [2nd value], and continue this process for each line, then print the final result.
+let's break down this command: take the variable `sum`. let `sum` = 0, then add it to the first value in column 1 (sum = 0 + [1st value]). then, sum = sum + [2nd value], and continue this process for each line, then print the final result.
 
 ![image](https://github.com/user-attachments/assets/35b349d9-078d-4ea5-9a9a-dc25dece6845)
 
