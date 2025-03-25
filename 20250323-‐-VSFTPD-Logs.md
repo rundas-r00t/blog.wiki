@@ -39,7 +39,9 @@ let's head and grep and see if we can easily answer this question:
 
 </details>
 
-so there we go! nice. Question 2 is "what is the first directory that ftpuser created? well, we can clearly see that in the above screenshot on line 5, so Question 2 is trivial.
+so there we go! nice. 
+
+Question 2 is "what is the first directory that ftpuser created? well, we can clearly see that in the above screenshot on line 5, so Question 2 is trivial.
 
 Question 3 is What is the Last directory that ftpuser created? let's try `tail` and see what the bottom entry is:
 
@@ -53,12 +55,14 @@ Question 3 is What is the Last directory that ftpuser created? let's try `tail` 
 
 </details>
 
-easy peasy. Question 4: what file extension was the most used by ftpuser? so basically we're needing to isolate file extensions from the log, and then count the entries to see which extension appears most often. let's use some `awk` and drop these into a new file to parse further.let's do that now.
+easy peasy. 
+
+Question 4: what file extension was the most used by ftpuser? so basically we're needing to isolate file extensions from the log, and then count the entries to see which extension appears most often. we'll need to use some `awk` and drop these into a new file to parse further. let's do that now.
 
 <details>
   <summary>SPOILER</summary>
 
-counting the space delimitedzations, let's try to isolate columns 12 and 13 to start
+counting the space delimitizations, let's try to isolate columns 12 and 13 to start
 
 `awk '{print $12,$13}' vsftpd.log`
 
