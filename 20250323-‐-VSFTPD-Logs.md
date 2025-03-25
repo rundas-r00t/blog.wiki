@@ -242,7 +242,7 @@ this is a similar process to Q7. we just need to replace the other username with
 
 `cat vsftpd.log | grep 'ftpuser' | grep -i 'upload' | grep 'bytes' | awk -F',' '{print $3}' | awk '{print $1}' > uploadedbytesbyftpuser.txt; cat uploadedbytesbyftpuser.txt `
 
-`awk '{sum+=$1} END {print sum}' uploadedbytesbyftpuser.txt > ftpusertotalupload.txt; cat ftpusertutalupload.txt `
+`awk '{sum+=$1} END {print sum}' uploadedbytesbyftpuser.txt > ftpusertotalupload.txt; cat ftpusertotalupload.txt `
 
 ![image](https://github.com/user-attachments/assets/694c0bad-7527-4b22-ae8e-1019e152634e)
 
