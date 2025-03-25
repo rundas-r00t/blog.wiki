@@ -212,7 +212,7 @@ Questions 7: how many total bytes did the other user upload?
 
 we know the other user is `jimmy` and we're looking for keyword `upload` so we'll likely need to grep on these two and then `awk` to find the column of bytes. let's do it.
 
-`cat vsftpd.log | grep 'jimmy' | grep -i 'upload' | grep 'bytes' | awk -F',' '{print $3}' | awk '{print $1}' > uploadedbytesbyjimmy.txt `
+`cat vsftpd.log | grep 'jimmy' | grep -i 'upload' | grep 'bytes' | awk -F',' '{print $3}' | awk '{print $1}' > byteslist.txt `
 
 
 NOTE: in the video, i did `cat vsfptd.log | grep 'jimmy' | grep 'bytes' | awk -F',' '{print $3}'`, which will give us the total bytes of UPLOAD and DOWNLOAD, (and then subsequently isolated DOWNLOAD by mistake) which is not what we need. you can see how i problem-solve through these mistakes from timestamp 44:00 - 51:00.
@@ -224,7 +224,7 @@ now that we have a list of bytes, we can utilize ChatGPT to give us a bash comma
 
 yoooo this is awesome! `awk` can sum! lets do it:
 
-`awk '{sum+=$1} END {print sum}' uploadedbytesbyjimmy.txt`  
+`awk '{sum+=$1} END {print sum}' byteslist.txt > uploadedbytesbyjimmy.txt; cat uploadedbytesbyjimmy.txt`  
 
 let's break down this command: take the variable `sum`. let `sum` = 0, then add it to the first value in column 1 (sum = 0 + [1st value]). then, sum = sum + [2nd value], and continue this process for each line, then print the final result.
 
