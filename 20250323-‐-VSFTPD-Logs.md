@@ -198,32 +198,100 @@ i arrived at the proper answer, but grepping twice ends up being much cleaner th
 
 </details>
 
+Questions 7: how many total bytes did the other user upload?
 
+
+<details>
+  <summary>SPOILER</summary>
+
+we know the other user is `jimmy` and we're looking for keyword `upload` so we'll likely need to grep on these two and then `awk` to find the column of bytes. let's do it.
+
+`cat vsftpd.log | grep 'jimmy' | grep -i 'upload' | grep 'bytes' | awk -F',' '{print $3}' | awk '{print $1}' > uploadedbytesbyjimmy.txt `
+
+
+NOTE: in the video, i did `cat vsfptd.log | grep 'jimmy' | grep 'bytes' | awk -F',' '{print $3}'`, which will give us the total bytes of UPLOAD and DOWNLOAD, (and then subsequently isolated DOWNLOAD by mistake) which is not what we need. you can see how i problem-solve through these mistakes from timestamp 44:00 - 51:00.
+
+now that we have a list of bytes, we can utilize ChatGPT to give us a bash command to sum each line and give us a grand total:
+
+![image](https://github.com/user-attachments/assets/8eae8caf-7054-4c99-88de-b5c7bd94308f)
+
+
+yoooo this is awesome! `awk` can sum! lets do it:
+
+`awk '{sum+=$1} END {print sum}' uploadedbytesbyjimmy.txt`  --let's break down this command. take the variable `sum`. let `sum` = the first value in column 1. then sum = sum + [2nd value in column 1], and continue this process for each line. then, print the final result.
+
+![image](https://github.com/user-attachments/assets/35b349d9-078d-4ea5-9a9a-dc25dece6845)
+
+</details>
+
+Question 8: how many total bytes did 'ftpuser' upload?
+
+this is a similar process to Q7. we just need to replace the other username with 'ftpuser' in our commands. let's do that now:
+
+
+<details>
+  <summary>SPOILER</summary>
+
+`cat vsftpd.log | grep 'ftpuser' | grep -i 'upload' | grep 'bytes' | awk -F',' '{print $3}' | awk '{print $1}' > uploadedbytesbyftpuser.txt; cat uploadedbytesbyftpuser.txt `
+
+`awk '{sum+=$1} END {print sum}' uploadedbytesbyftpuser.txt > ftpusertotalupload.txt; cat ftpusertutalupload.txt `
+
+![image](https://github.com/user-attachments/assets/694c0bad-7527-4b22-ae8e-1019e152634e)
+
+i did some slightly different file-names in the video, but the end result is the same.
+
+
+
+</details>
+
+Question 9: how many total bytes did ftpuser download?
+
+again, very similar set of commands here as with Q7 and Q8.
 
 
 <details>
   <summary>SPOILER</summary>
 
 
+`cat vsftpd.log | grep 'ftpuser' | grep -i 'download' | grep 'bytes' | awk -F',' '{print $3}' | awk '{print $1}' > downloadedbytesbyftpuser.txt; cat downloadedbytesbyftpuser.txt `
+
+`awk '{sum+=$1} END {print sum}' downloadedbytesbyftpuser.txt > ftpusertotaldownload.txt; cat ftpusertotaldownload.txt `
+
+![image](https://github.com/user-attachments/assets/6d2b547a-f8e2-40e2-8213-7878e75d16ca)
+
+
 </details>
 
+
+Question 10: identify the suspicious IP address.
+
+back to the original file, let's just `grep -i 'login'` (or grep 'LOGIN') and see what we get.
 
 <details>
   <summary>SPOILER</summary>
 
+`cat vsftpd.log | grep 'LOGIN'|sort -u`
+
+![image](https://github.com/user-attachments/assets/2014cd4a-1c6e-4cc2-9e22-9e7bb51228be)
+
+it took me a minute to think through this. i tried checking for unique `pid` numbers, then checked for other users using `awk`, then tried `grep '\[username\]'` on the different users to try to find a login without any activity.
+
+finally, after a few minutes & talking through it, i re-grep'd on `LOGIN` and noticed the bottom line:
+
+![image](https://github.com/user-attachments/assets/45d0ccfb-d7ed-4d1c-8836-45382fae1f2a)
+
+
+grepping on this IP address confirms the answer:
+
+
+`cat vsftpd.log | grep '"10.3.0.6"'` 
+
+**NOTE:** i put the IP in double-quotes in order to isolate the IP address because, in this file, the syntax is `"IPADDRESS"`. also, without the double-quotes, you will get a few extra lines of `Kbyte/sec` information, which we don't need.
+
+![image](https://github.com/user-attachments/assets/8d0e74a8-ac0a-442d-ab82-3da69f40dbfc)
+
+we've confirmed that 10.3.0.6 has a log-in and no other activity
 
 </details>
 
-
-<details>
-  <summary>SPOILER</summary>
-
-
-</details>
-
-
-
-
-
-
-
+VSFTPD Logs? DONE!
