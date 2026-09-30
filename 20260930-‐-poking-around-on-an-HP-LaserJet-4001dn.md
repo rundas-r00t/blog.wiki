@@ -4,7 +4,7 @@ it's been a while since i've made a blog post. been super busy studying and pass
 
 # Poking an HP LaserJet Pro 4001dn Over USB with PRET
 
-A walkthrough of using the Printer Exploitation Toolkit (PRET) against an HP LaserJet Pro 4001dn over a direct USB connection: no network required.
+A walkthrough of using the Printer Exploitation Toolkit (PRET) against an HP LaserJet Pro 4001dn over a direct USB connection...no network required.
 
 ---
 
