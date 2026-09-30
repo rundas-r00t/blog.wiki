@@ -51,7 +51,7 @@ sudo udevadm trigger
 
 ## Python 3 Compatibility Patches
 
-PRET 0.40 was written for Python 2. These fixes are required before it will work under Python 3.
+PRET 0.40 was written for Python 2. These fixes are required before it will work under Python 3. If you cloned my repo (linked above) these should already be good to go, so you can skip this part. if you cloned the main repo from RUB-NDS, you'll need to apply these changes.
 
 ### helper.py: USB write requires bytes
 
